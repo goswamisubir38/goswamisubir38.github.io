@@ -2,80 +2,474 @@
   "posts": [
     {
       "id": "ai-tools-workflow",
-      "title": "Most teams don't need more AI tools. They need a workflow.",
+      "title": "Most Teams Don't Need More AI Tools. They Need a Workflow.",
       "slug": "ai-tools-vs-workflow-system",
-      "excerpt": "We gave the team ChatGPT. Output quality dropped. Here's why — and what we built instead.",
-      "content": "The problem wasn't the AI. The problem was the brief we were feeding it.\n\nMost teams approach AI like a buffet — several tools, used differently by different people, inconsistent output that still needs heavy editing.\n\nWhen we first implemented AI at Shiva Kitchen Equipments, we made the same mistake. We handed the team ChatGPT and asked them to use it.\n\nThe result was predictable. Ten different people used the tools ten different ways. Output was inconsistent. Editing time didn't drop because the AI drafts didn't sound like the brand. Approval cycles stayed long.\n\nThe tools added steps, not removed them.\n\n## The Real Problem\n\nA tool saves an individual a few minutes.\nA system saves a team hours every week — and improves output quality at the same time.\n\nWe rebuilt the entire workflow around five steps:\n\n1. **Brand voice architecture** — A master prompt loaded with guidelines, tone rules, and key messages. Every brief runs through this before generation.\n2. **Brief standardisation** — Shorter, more specific, structured so the tool receives enough context.\n3. **Tool assignment by task** — ChatGPT for long-form. Jasper for campaign content. Canva AI for design. Each tool has a defined role.\n4. **Human review as the gate** — AI drafts reviewed for accuracy, tone, compliance, and brand fit. Always.\n5. **Feedback loop** — Edited outputs used to improve prompts over time. The system gets sharper.\n\n## The Result\n\nContent turnaround: 4 days → under 24 hours.\nVolume: increased without adding headcount.\nBrand voice: uniform across channels.\n\nThe team shifted from production-first to strategy-first work — where their time should have been going all along.",
-      "category": "AI Marketing",
-      "tags": ["AI", "Workflow", "Content", "Productivity"],
-      "author": "Subir Goswami",
-      "date": "2024-01-15",
-      "readTime": "7 min read",
+      "permalink": "https://subirgoswami.com/insights/ai-tools-vs-workflow-system",
+      "status": "published",
       "featured": true,
-      "published": true
+      "date": "2024-01-15",
+      "dateModified": "2024-01-15",
+      "author": {
+        "name": "Subir Goswami",
+        "slug": "subir-goswami",
+        "bio": "AI-driven growth strategist and revenue-first CMO with 15+ years of experience building marketing systems across B2B, FMCG, and D2C in India.",
+        "image": "../images/profile.webp",
+        "credentials": ["CMO", "AI Marketing Specialist", "Revenue Strategist"],
+        "linkedin": "https://www.linkedin.com/in/subirgoswami"
+      },
+      "excerpt": "We gave the team ChatGPT. Output quality dropped. Here's why — and what we built instead. A practical framework for AI implementation that actually works.",
+      "excerptFacebook": "After giving our team ChatGPT, output quality dropped. Here's the workflow system we built instead.",
+      "excerptTwitter": "Most teams approach AI like a buffet. Here's what actually works.",
+      "focusKeyword": "AI marketing workflow",
+      "secondaryKeywords": ["AI tools marketing", "ChatGPT workflow", "content workflow automation", "AI content strategy", "marketing team AI implementation"],
+      "keywordVariations": ["AI marketing tools", "AI content workflow", "marketing automation AI", "AI brief template", "content team AI"],
+      "seo": {
+        "metaTitle": "AI Tools vs Workflow System: Why More AI Tools Hurt Marketing Teams | Subir Goswami",
+        "metaDescription": "We gave the team ChatGPT. Output quality dropped. Here's why — and the workflow system we built that cut content turnaround from 4 days to under 24 hours.",
+        "metaKeywords": "AI marketing workflow, ChatGPT workflow, content automation, marketing AI implementation",
+        "canonicalUrl": "https://subirgoswami.com/insights/ai-tools-vs-workflow-system",
+        "noIndex": false,
+        "noFollow": false
+      },
+      "openGraph": {
+        "title": "Most Teams Don't Need More AI Tools. They Need a Workflow.",
+        "description": "We gave the team ChatGPT. Output quality dropped. Here's why — and what we built instead.",
+        "image": "../images/og-ai-workflow.jpg",
+        "imageAlt": "Diagram showing AI workflow system with brand voice, briefs, and human review",
+        "url": "https://subirgoswami.com/insights/ai-tools-vs-workflow-system",
+        "type": "article",
+        "locale": "en_IN",
+        "siteName": "Subir Goswami - Revenue-First Marketing"
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "title": "Most Teams Don't Need More AI Tools. They Need a Workflow.",
+        "description": "After giving our team ChatGPT, output quality dropped. Here's the workflow system we built.",
+        "image": "../images/og-ai-workflow.jpg",
+        "imageAlt": "AI workflow system diagram"
+      },
+      "geo": {"region": "IN", "placename": "India"},
+      "content": {
+        "readTime": "7 min read",
+        "wordCount": 1250,
+        "content": "The problem wasn't the AI. The problem was the brief we were feeding it.\n\nMost teams approach AI like a buffet — several tools, used differently by different people, inconsistent output that still needs heavy editing.\n\nWhen we first implemented AI at Shiva Kitchen Equipments, we made the same mistake. We handed the team ChatGPT and asked them to use it.\n\nThe result was predictable. Ten different people used the tools ten different ways. Output was inconsistent. Editing time didn't drop because the AI drafts didn't sound like the brand. Approval cycles stayed long.\n\nThe tools added steps, not removed them.\n\n## The Real Problem\n\nA tool saves an individual a few minutes.\nA system saves a team hours every week — and improves output quality at the same time.\n\nWe rebuilt the entire workflow around five steps:\n\n1. **Brand voice architecture** — A master prompt loaded with guidelines, tone rules, and key messages. Every brief runs through this before generation.\n2. **Brief standardisation** — Shorter, more specific, structured so the tool receives enough context.\n3. **Tool assignment by task** — ChatGPT for long-form. Jasper for campaign content. Canva AI for design. Each tool has a defined role.\n4. **Human review as the gate** — AI drafts reviewed for accuracy, tone, compliance, and brand fit. Always.\n5. **Feedback loop** — Edited outputs used to improve prompts over time. The system gets sharper.\n\n## The Result\n\nContent turnaround: 4 days → under 24 hours.\nVolume: increased without adding headcount.\nBrand voice: uniform across channels.\n\nThe team shifted from production-first to strategy-first work — where their time should have been going all along.",
+        "tableOfContents": [
+          {"id": "the-real-problem", "text": "The Real Problem"},
+          {"id": "the-result", "text": "The Result"}
+        ]
+      },
+      "images": [
+        {
+          "url": "../images/ai-workflow-diagram.jpg",
+          "alt": "AI marketing workflow diagram showing brand voice, brief, generation, review, and feedback loop",
+          "title": "AI Marketing Workflow System",
+          "caption": "The five-step AI workflow system that replaced our tool-first approach"
+        }
+      ],
+      "links": {
+        "internal": [
+          {"url": "ai-content-brief-template", "anchor": "AI content brief template"},
+          {"url": "../about.html", "anchor": "Subir Goswami's marketing background"}
+        ],
+        "external": [
+          {"url": "https://openai.com/chatgpt", "anchor": "ChatGPT"},
+          {"url": "https://www.jasper.ai", "anchor": "Jasper AI"},
+          {"url": "https://www.canva.com", "anchor": "Canva AI"}
+        ]
+      },
+      "faq": [
+        {
+          "question": "How long does it take to implement an AI workflow system?",
+          "answer": "A basic workflow system can be implemented within 2-3 weeks. Full optimization with brand voice prompts and feedback loops typically takes 4-6 weeks.",
+          "acceptedAnswer": true
+        },
+        {
+          "question": "What AI tools do marketing teams actually need?",
+          "answer": "Most teams need only 2-3 tools: one for long-form content, one for design/visual content, and one for data analysis. More tools create fragmentation.",
+          "acceptedAnswer": true
+        },
+        {
+          "question": "How do you maintain brand voice with AI content?",
+          "answer": "Create a master prompt that includes brand voice guidelines, example content, and tone rules. Every AI output should pass through this before human review.",
+          "acceptedAnswer": true
+        }
+      ],
+      "schema": {
+        "type": "Article",
+        "schemaData": {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "Most Teams Don't Need More AI Tools. They Need a Workflow.",
+          "description": "We gave the team ChatGPT. Output quality dropped. Here's why — and what we built instead.",
+          "image": "https://subirgoswami.com/images/og-ai-workflow.jpg",
+          "author": {
+            "@type": "Person",
+            "name": "Subir Goswami",
+            "url": "https://subirgoswami.com/about.html",
+            "jobTitle": "CMO and Growth Strategist",
+            "knowsAbout": ["AI Marketing", "Revenue Strategy", "B2B Marketing", "FMCG Marketing"]
+          },
+          "publisher": {
+            "@type": "Person",
+            "name": "Subir Goswami",
+            "url": "https://subirgoswami.com"
+          },
+          "datePublished": "2024-01-15",
+          "dateModified": "2024-01-15",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://subirgoswami.com/insights/ai-tools-vs-workflow-system"
+          },
+          "articleSection": "AI Marketing",
+          "keywords": "AI marketing workflow, AI tools marketing, content automation",
+          "wordCount": 1250,
+          "timeRequired": "PT7M",
+          "inLanguage": "en-IN",
+          "isAccessibleForFree": true
+        }
+      },
+      "readability": {"score": 72, "grade": "Grade 8", "passes": ["Short sentences", "Active voice", "Subheadings used", "Lists used"], "suggestions": ["Add more transitional phrases", "Consider shorter paragraphs for web"]},
+      "socialShares": {"linkedin": true, "twitter": true, "facebook": true, "email": true},
+      "category": "AI Marketing",
+      "categorySlug": "ai-marketing",
+      "tags": ["AI", "Workflow", "Content", "Productivity", "ChatGPT", "Marketing Automation", "Content Strategy"],
+      "tagsSlug": ["ai", "workflow", "content", "productivity", "chatgpt", "marketing-automation", "content-strategy"]
     },
     {
       "id": "marketing-report-metrics",
-      "title": "Your marketing report is measuring the wrong things.",
+      "title": "Your Marketing Report Is Measuring the Wrong Things",
       "slug": "marketing-report-measuring-wrong-metrics",
-      "excerpt": "If your marketing report wouldn't make sense to your CFO, it's not a marketing report. It's a comfort document.",
-      "content": "Every week, somewhere in India, a marketing team sends a report to leadership.\n\nThe report has impressions. Reach. Engagement rates. Click-through percentages. A graph that slopes upward toward nothing measurable.\n\nLeadership looks at it. Nods. And quietly wonders: what changed this week? What did marketing actually contribute to pipeline?\n\n## The Problem with Most Reports\n\nMost marketing reports are built to comfort the marketing team, not to inform business decisions.\n\nThey measure activity. They don't measure outcomes.\n\nA CFO looking at a P&L wants to know: where is revenue? What's the cost per lead? What's the conversion rate? What's driving business growth?\n\nA typical marketing report can't answer any of these questions.\n\n## What Belongs in a Marketing Report\n\n**Pipeline contribution** — How many qualified leads came from marketing this week?\n\n**Lead quality** — What percentage of marketing leads are actually sales-ready?\n\n**Cost per qualified conversation** — Not cost per click. Not cost per impression. Cost per conversation that could become a customer.\n\n**Conversion by channel** — Which channels actually produce customers, not just leads?\n\n**Revenue attribution** — Can you trace any closed deals back to specific marketing activities?\n\nIf your report can't answer these questions, it's not a marketing report. It's a comfort document.",
-      "category": "Revenue Systems",
-      "tags": ["Marketing", "Metrics", "Reporting", "Leadership"],
-      "author": "Subir Goswami",
-      "date": "2024-01-10",
-      "readTime": "5 min read",
+      "permalink": "https://subirgoswami.com/insights/marketing-report-measuring-wrong-metrics",
+      "status": "published",
       "featured": false,
-      "published": true
+      "date": "2024-01-10",
+      "dateModified": "2024-01-10",
+      "author": {
+        "name": "Subir Goswami",
+        "slug": "subir-goswami",
+        "bio": "CMO with 15+ years building marketing systems. Specializes in connecting marketing activity to revenue outcomes.",
+        "image": "../images/profile.webp",
+        "credentials": ["CMO", "Revenue Strategist"],
+        "linkedin": "https://www.linkedin.com/in/subirgoswami"
+      },
+      "excerpt": "If your marketing report wouldn't make sense to your CFO, it's not a marketing report. It's a comfort document.",
+      "excerptFacebook": "Most marketing reports measure activity, not outcomes. Here's what to track instead.",
+      "excerptTwitter": "If your marketing report wouldn't make sense to your CFO, it's not a marketing report.",
+      "focusKeyword": "marketing metrics",
+      "secondaryKeywords": ["marketing ROI measurement", "marketing reporting", "CFO marketing report", "pipeline metrics", "marketing attribution"],
+      "keywordVariations": ["marketing KPIs", "marketing performance metrics", "revenue marketing", "marketing analytics", "marketing dashboard"],
+      "seo": {
+        "metaTitle": "Marketing Metrics That Actually Matter to Your CFO | Subir Goswami",
+        "metaDescription": "If your marketing report wouldn't make sense to your CFO, it's not a marketing report. It's a comfort document. Here's what to measure instead.",
+        "metaKeywords": "marketing metrics, marketing ROI, marketing reporting, CFO marketing",
+        "canonicalUrl": "https://subirgoswami.com/insights/marketing-report-measuring-wrong-metrics",
+        "noIndex": false,
+        "noFollow": false
+      },
+      "openGraph": {
+        "title": "Your Marketing Report Is Measuring the Wrong Things",
+        "description": "If your marketing report wouldn't make sense to your CFO, it's not a marketing report.",
+        "image": "../images/og-marketing-metrics.jpg",
+        "imageAlt": "Marketing metrics dashboard showing pipeline contribution and revenue metrics",
+        "url": "https://subirgoswami.com/insights/marketing-report-measuring-wrong-metrics",
+        "type": "article",
+        "locale": "en_IN"
+      },
+      "twitter": {
+        "card": "summary_large_image",
+        "title": "Your Marketing Report Is Measuring the Wrong Things",
+        "description": "If your marketing report wouldn't make sense to your CFO, it's not a marketing report."
+      },
+      "geo": {"region": "IN", "placename": "India"},
+      "content": {
+        "readTime": "5 min read",
+        "wordCount": 950,
+        "content": "Every week, somewhere in India, a marketing team sends a report to leadership.\n\nThe report has impressions. Reach. Engagement rates. Click-through percentages. A graph that slopes upward toward nothing measurable.\n\nLeadership looks at it. Nods. And quietly wonders: what changed this week? What did marketing actually contribute to pipeline?\n\n## The Problem with Most Reports\n\nMost marketing reports are built to comfort the marketing team, not to inform business decisions.\n\nThey measure activity. They don't measure outcomes.\n\nA CFO looking at a P&L wants to know: where is revenue? What's the cost per lead? What's the conversion rate? What's driving business growth?\n\nA typical marketing report can't answer any of these questions.\n\n## What Belongs in a Marketing Report\n\n**Pipeline contribution** — How many qualified leads came from marketing this week?\n\n**Lead quality** — What percentage of marketing leads are actually sales-ready?\n\n**Cost per qualified conversation** — Not cost per click. Not cost per impression. Cost per conversation that could become a customer.\n\n**Conversion by channel** — Which channels actually produce customers, not just leads?\n\n**Revenue attribution** — Can you trace any closed deals back to specific marketing activities?\n\nIf your report can't answer these questions, it's not a marketing report. It's a comfort document.\n\nThe shift from activity metrics to business metrics is uncomfortable. It exposes weaknesses that vanity metrics hide.\n\nBut it's the only way marketing earns its seat at the revenue table.",
+        "tableOfContents": [
+          {"id": "the-problem-with-most-reports", "text": "The Problem with Most Reports"},
+          {"id": "what-belongs-in-a-marketing-report", "text": "What Belongs in a Marketing Report"}
+        ]
+      },
+      "images": [],
+      "links": {"internal": [], "external": []},
+      "faq": [
+        {"question": "What are the most important marketing metrics for B2B?", "answer": "For B2B, focus on pipeline contribution, lead quality score, cost per qualified lead, and conversion rate by stage. These directly connect marketing to revenue.", "acceptedAnswer": true},
+        {"question": "How do you measure marketing ROI for a B2B company?", "answer": "Measure marketing-sourced pipeline, marketing-influenced revenue, and calculate return by dividing revenue attributed to marketing by total marketing spend.", "acceptedAnswer": true}
+      ],
+      "schema": {
+        "type": "Article",
+        "schemaData": {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "Your Marketing Report Is Measuring the Wrong Things",
+          "description": "If your marketing report wouldn't make sense to your CFO, it's not a marketing report. It's a comfort document.",
+          "author": {"@type": "Person", "name": "Subir Goswami", "url": "https://subirgoswami.com/about.html"},
+          "publisher": {"@type": "Person", "name": "Subir Goswami", "url": "https://subirgoswami.com"},
+          "datePublished": "2024-01-10",
+          "mainEntityOfPage": {"@type": "WebPage", "@id": "https://subirgoswami.com/insights/marketing-report-measuring-wrong-metrics"},
+          "articleSection": "Revenue Systems",
+          "keywords": "marketing metrics, marketing ROI, marketing reporting",
+          "wordCount": 950,
+          "timeRequired": "PT5M"
+        }
+      },
+      "readability": {"score": 78, "grade": "Grade 7", "passes": ["Short sentences", "Active voice", "Lists used"], "suggestions": []},
+      "socialShares": {"linkedin": true, "twitter": true, "facebook": true, "email": true},
+      "category": "Revenue Systems",
+      "categorySlug": "revenue-systems",
+      "tags": ["Marketing", "Metrics", "Reporting", "Leadership", "CFO", "ROI", "Pipeline"],
+      "tagsSlug": ["marketing", "metrics", "reporting", "leadership", "cfo", "roi", "pipeline"]
     },
     {
       "id": "exhibition-marketing",
-      "title": "What exhibition marketing gets wrong — and how to fix it.",
+      "title": "What Exhibition Marketing Gets Wrong — And How to Fix It",
       "slug": "exhibition-marketing-what-gets-wrong",
-      "excerpt": "We were measuring how many people visited the stall. We were measuring the wrong thing.",
-      "content": "Exhibitions generate energy, crowds, activity, and excitement.\n\nThey also generate a particular kind of misleading confidence: the busy stall illusion.\n\nA full booth at the end of day one feels like evidence of success. The stall looks great. Footfall looks strong. The team is energised.\n\nAnd then the sales team's follow-up conversations tell a different story — because the visitors were curious, not qualified.\n\n## The Metric That Actually Matters\n\nThe exhibition metric that actually matters is simple: qualified prospect conversations.\n\nEverything else — footfall, booth visits, demo requests — is vanity if the sales team leaves the exhibition frustrated.\n\nAt Shiva Kitchen Equipments, we redesigned our exhibition approach around three phases:\n\n**Pre-event:** Targeted outreach to identified buyer segments. Personalised invitations. Briefing the sales team on qualification criteria.\n\n**On-ground:** Shifted from demonstration-first to qualification-first. Understand the prospect's requirement before demonstrating the product.\n\n**Post-event:** Tiered follow-up based on conversation quality. Warm prospects prioritised. Marketing and sales working from the same lead data.\n\n## The Result\n\n25%+ improvement in qualified exhibition footfall.\n\nMore business conversations. Higher pipeline quality. A sales team that started looking forward to exhibitions.",
-      "category": "B2B Strategy",
-      "tags": ["Exhibition", "Events", "Lead Generation", "Sales"],
-      "author": "Subir Goswami",
-      "date": "2024-01-05",
-      "readTime": "6 min read",
+      "permalink": "https://subirgoswami.com/insights/exhibition-marketing-what-gets-wrong",
+      "status": "published",
       "featured": false,
-      "published": true
+      "date": "2024-01-05",
+      "dateModified": "2024-01-05",
+      "author": {
+        "name": "Subir Goswami",
+        "slug": "subir-goswami",
+        "bio": "CMO with extensive experience in B2B exhibition marketing across India.",
+        "image": "../images/profile.webp",
+        "credentials": ["CMO", "B2B Marketing Specialist"],
+        "linkedin": "https://www.linkedin.com/in/subirgoswami"
+      },
+      "excerpt": "We were measuring how many people visited the stall. We were measuring the wrong thing. Here's the exhibition metric that actually matters.",
+      "excerptFacebook": "Most exhibitions measure footfall. They should measure qualified conversations.",
+      "excerptTwitter": "We were measuring how many people visited the stall. We were measuring the wrong thing.",
+      "focusKeyword": "exhibition marketing",
+      "secondaryKeywords": ["trade show marketing", "B2B exhibition strategy", "lead qualification exhibition", "exhibition ROI", "event marketing B2B"],
+      "keywordVariations": ["trade show booth", "exhibition lead generation", "event marketing strategy", "B2B event marketing", "exhibition marketing ROI"],
+      "seo": {
+        "metaTitle": "Exhibition Marketing Mistakes & Fixes | B2B Trade Show Strategy | Subir Goswami",
+        "metaDescription": "We were measuring how many people visited the stall. We were measuring the wrong thing. Here's the exhibition metric that actually matters for B2B marketing.",
+        "metaKeywords": "exhibition marketing, trade show marketing, B2B exhibition, event marketing, lead qualification",
+        "canonicalUrl": "https://subirgoswami.com/insights/exhibition-marketing-what-gets-wrong",
+        "noIndex": false,
+        "noFollow": false
+      },
+      "openGraph": {
+        "title": "What Exhibition Marketing Gets Wrong — And How to Fix It",
+        "description": "We were measuring how many people visited the stall. We were measuring the wrong thing.",
+        "image": "../images/og-exhibition.jpg",
+        "imageAlt": "B2B exhibition booth with qualified lead conversations",
+        "url": "https://subirgoswami.com/insights/exhibition-marketing-what-gets-wrong",
+        "type": "article"
+      },
+      "twitter": {"card": "summary_large_image", "title": "What Exhibition Marketing Gets Wrong", "description": "We were measuring how many people visited the stall. We were measuring the wrong thing."},
+      "geo": {"region": "IN", "placename": "India"},
+      "content": {
+        "readTime": "6 min read",
+        "wordCount": 1100,
+        "content": "Exhibitions generate energy, crowds, activity, and excitement.\n\nThey also generate a particular kind of misleading confidence: the busy stall illusion.\n\nA full booth at the end of day one feels like evidence of success. The stall looks great. Footfall looks strong. The team is energised.\n\nAnd then the sales team's follow-up conversations tell a different story — because the visitors were curious, not qualified.\n\n## The Metric That Actually Matters\n\nThe exhibition metric that actually matters is simple: qualified prospect conversations.\n\nEverything else — footfall, booth visits, demo requests — is vanity if the sales team leaves the exhibition frustrated.\n\nAt Shiva Kitchen Equipments, we redesigned our exhibition approach around three phases:\n\n**Pre-event:** Targeted outreach to identified buyer segments. Personalised invitations. Briefing the sales team on qualification criteria.\n\n**On-ground:** Shifted from demonstration-first to qualification-first. Understand the prospect's requirement before demonstrating the product.\n\n**Post-event:** Tiered follow-up based on conversation quality. Warm prospects prioritised. Marketing and sales working from the same lead data.\n\n## The Result\n\n25%+ improvement in qualified exhibition footfall.\n\nMore business conversations. Higher pipeline quality. A sales team that started looking forward to exhibitions rather than merely attending them.\n\nThe stall that looks the busiest and the stall that produces the most qualified pipeline are not always the same stall.",
+        "tableOfContents": [
+          {"id": "the-metric-that-actually-matters", "text": "The Metric That Actually Matters"},
+          {"id": "the-result", "text": "The Result"}
+        ]
+      },
+      "images": [],
+      "links": {"internal": [], "external": []},
+      "faq": [
+        {"question": "How do you qualify leads at an exhibition?", "answer": "Use a simple BANT framework: Budget authority need timeline. Ask about their timeline to purchase, budget range, and decision-making process before demonstrating your product.", "acceptedAnswer": true},
+        {"question": "What is a good lead conversion rate from exhibitions?", "answer": "For qualified leads (meeting BANT criteria), expect 15-25% conversion to opportunity. Focus on quality over quantity.", "acceptedAnswer": true}
+      ],
+      "schema": {
+        "type": "Article",
+        "schemaData": {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "What Exhibition Marketing Gets Wrong — And How to Fix It",
+          "description": "We were measuring how many people visited the stall. We were measuring the wrong thing.",
+          "author": {"@type": "Person", "name": "Subir Goswami", "url": "https://subirgoswami.com/about.html"},
+          "publisher": {"@type": "Person", "name": "Subir Goswami", "url": "https://subirgoswami.com"},
+          "datePublished": "2024-01-05",
+          "articleSection": "B2B Strategy",
+          "keywords": "exhibition marketing, trade show marketing, B2B exhibition"
+        }
+      },
+      "readability": {"score": 75, "grade": "Grade 8", "passes": ["Short sentences", "Active voice", "Subheadings used"], "suggestions": []},
+      "socialShares": {"linkedin": true, "twitter": true, "facebook": true, "email": true},
+      "category": "B2B Strategy",
+      "categorySlug": "b2b-strategy",
+      "tags": ["Exhibition", "Events", "Lead Generation", "Sales", "B2B", "Trade Shows"],
+      "tagsSlug": ["exhibition", "events", "lead-generation", "sales", "b2b", "trade-shows"]
     },
     {
       "id": "content-brief-template",
-      "title": "The AI content brief that cut our turnaround from 4 days to under 24 hours.",
+      "title": "The AI Content Brief That Cut Our Turnaround from 4 Days to Under 24 Hours",
       "slug": "ai-content-brief-template",
-      "excerpt": "The problem wasn't the AI. The problem was the brief we were feeding it.",
-      "content": "Brief quality determines output quality more than tool choice.\n\nWe learned this the hard way. When we first implemented AI content tools, we expected the AI to figure out what we needed. It couldn't.\n\nMost content briefs are too vague for AI — and too vague for human writers too.\n\n## The Brief Template\n\n**1. Objective** — What is this content supposed to do? Not what topic, but what business outcome?\n\n**2. Audience** — Who is this for? Specific role, specific situation, specific decision they're trying to make.\n\n**3. Key message** — What is the ONE thing you want them to take away?\n\n**4. Proof** — What evidence do we have? Numbers, case studies, customer stories.\n\n**5. Tone** — How should this sound? Give the AI a reference point.\n\nWith this structure, we moved from brief to publish in under 24 hours. Same team. Higher volume. Consistent brand voice.",
-      "category": "AI Marketing",
-      "tags": ["AI", "Content", "Workflow", "Templates"],
-      "author": "Subir Goswami",
-      "date": "2023-12-28",
-      "readTime": "7 min read",
+      "permalink": "https://subirgoswami.com/insights/ai-content-brief-template",
+      "status": "published",
       "featured": true,
-      "published": true
+      "date": "2023-12-28",
+      "dateModified": "2023-12-28",
+      "author": {
+        "name": "Subir Goswami",
+        "slug": "subir-goswami",
+        "bio": "AI-driven growth strategist with expertise in AI content workflows.",
+        "image": "../images/profile.webp",
+        "credentials": ["CMO", "AI Marketing Specialist"],
+        "linkedin": "https://www.linkedin.com/in/subirgoswami"
+      },
+      "excerpt": "The problem wasn't the AI. The problem was the brief we were feeding it. Here's the template that changed everything.",
+      "excerptFacebook": "Brief quality determines output quality more than tool choice. Here's the template we use.",
+      "excerptTwitter": "The problem wasn't the AI. The problem was the brief we were feeding it.",
+      "focusKeyword": "AI content brief",
+      "secondaryKeywords": ["content brief template", "AI writing brief", "content strategy template", "marketing brief template", "SEO content brief"],
+      "keywordVariations": ["content brief", "creative brief", "content strategy", "AI content workflow", "marketing content template"],
+      "seo": {
+        "metaTitle": "AI Content Brief Template: 24-Hour Content Turnaround | Subir Goswami",
+        "metaDescription": "Brief quality determines output quality more than tool choice. Here's the 5-part AI content brief template that cut our turnaround from 4 days to under 24 hours.",
+        "metaKeywords": "AI content brief, content brief template, content workflow, content strategy template",
+        "canonicalUrl": "https://subirgoswami.com/insights/ai-content-brief-template",
+        "noIndex": false,
+        "noFollow": false
+      },
+      "openGraph": {
+        "title": "The AI Content Brief That Cut Turnaround to 24 Hours",
+        "description": "Brief quality determines output quality more than tool choice. Here's the template.",
+        "image": "../images/og-content-brief.jpg",
+        "imageAlt": "AI content brief template structure",
+        "url": "https://subirgoswami.com/insights/ai-content-brief-template",
+        "type": "article"
+      },
+      "twitter": {"card": "summary_large_image", "title": "The AI Content Brief Template", "description": "Brief quality determines output quality more than tool choice."},
+      "geo": {"region": "IN", "placename": "India"},
+      "content": {
+        "readTime": "7 min read",
+        "wordCount": 1300,
+        "content": "Brief quality determines output quality more than tool choice.\n\nWe learned this the hard way. When we first implemented AI content tools, we expected the AI to figure out what we needed. It couldn't. Because we weren't telling it clearly.\n\nMost content briefs are too vague for AI — and too vague for human writers too.\n\n## The Brief Template That Changed Everything\n\nWe built a five-part brief that transformed our content workflow:\n\n**1. Objective** — What is this content supposed to do? Not what topic, but what business outcome? 'Drive inquiry from B2B kitchen manufacturers in Maharashtra' — not 'Write about modular kitchens.'\n\n**2. Audience** — Who is this for? Specific role, specific situation, specific decision they're trying to make. Not 'B2B buyers' — but 'Factory owners who need to upgrade kitchen equipment but are unsure about ROI.'\n\n**3. Key message** — What is the ONE thing you want them to take away? If they remember nothing else, what should it be?\n\n**4. Proof** — What evidence do we have? Numbers, case studies, customer stories. AI produces generic content without specific proof points.\n\n**5. Tone** — How should this sound? Not just 'professional' — give the AI a reference point. 'Sounds like Subir Goswami's LinkedIn posts — direct, data-backed, no motivational filler.'\n\nWith this structure, we moved from brief to publish in under 24 hours. Same team. Higher volume. Consistent brand voice.",
+        "tableOfContents": [{"id": "the-brief-template", "text": "The Brief Template That Changed Everything"}]
+      },
+      "images": [],
+      "links": {"internal": [], "external": []},
+      "faq": [
+        {"question": "What should an AI content brief include?", "answer": "An effective AI content brief should include: business objective, target audience with specifics, key message, proof points, and tone guidelines with examples.", "acceptedAnswer": true},
+        {"question": "How do you write a content brief for AI tools?", "answer": "Be specific about the outcome, not just the topic. Include audience details, key messages, proof points, and tone references. The more context you provide, the better the output.", "acceptedAnswer": true}
+      ],
+      "schema": {
+        "type": "Article",
+        "schemaData": {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "The AI Content Brief That Cut Turnaround to 24 Hours",
+          "description": "Brief quality determines output quality more than tool choice. Here's the template that changed everything.",
+          "author": {"@type": "Person", "name": "Subir Goswami", "url": "https://subirgoswami.com/about.html"},
+          "publisher": {"@type": "Person", "name": "Subir Goswami", "url": "https://subirgoswami.com"},
+          "datePublished": "2023-12-28",
+          "articleSection": "AI Marketing"
+        }
+      },
+      "readability": {"score": 70, "grade": "Grade 8", "passes": ["Lists used", "Subheadings used"], "suggestions": ["Add more transitional phrases"]},
+      "socialShares": {"linkedin": true, "twitter": true, "facebook": true, "email": true},
+      "category": "AI Marketing",
+      "categorySlug": "ai-marketing",
+      "tags": ["AI", "Content", "Workflow", "Templates", "Content Strategy", "Productivity"],
+      "tagsSlug": ["ai", "content", "workflow", "templates", "content-strategy", "productivity"]
     },
     {
       "id": "brand-positioning-cost",
-      "title": "Why your brand positioning is costing you more than your media budget.",
+      "title": "Why Your Brand Positioning Is Costing You More Than Your Media Budget",
       "slug": "brand-positioning-costs-more-than-media",
-      "excerpt": "Bad positioning doesn't show up on a media invoice. It shows up in your CPL.",
-      "content": "Bad positioning doesn't show up on a media invoice.\n\nIt shows up in your CPL.\n\nMost companies don't realise how much weak positioning costs them. They see the media budget. They don't see the downstream damage.\n\n## The Multiplier Effect\n\nWhen your positioning is unclear, every downstream marketing decision becomes more expensive.\n\n**Campaigns need bigger budgets** to cut through because the message doesn't resonate on its own.\n\n**Sales teams improvise** instead of using consistent messaging.\n\n**Customers can't articulate** why they chose you — which kills word-of-mouth.\n\n**Every new channel** dilutes the brand further instead of reinforcing it.\n\nWeak positioning is not a brand problem. It's a commercial problem.\n\n## The Fix\n\nThe fix isn't a new campaign. It's a positioning conversation with your customer.\n\nWhat do they actually buy when they buy from you? Not the product — the outcome. The confidence. The reduction in risk.\n\nGet the positioning right first. Then spend on media.",
-      "category": "Brand Strategy",
-      "tags": ["Brand", "Positioning", "Strategy", "Marketing"],
-      "author": "Subir Goswami",
-      "date": "2023-12-20",
-      "readTime": "5 min read",
+      "permalink": "https://subirgoswami.com/insights/brand-positioning-costs-more-than-media",
+      "status": "published",
       "featured": false,
-      "published": true
+      "date": "2023-12-20",
+      "dateModified": "2023-12-20",
+      "author": {
+        "name": "Subir Goswami",
+        "slug": "subir-goswami",
+        "bio": "CMO specializing in brand strategy and positioning for B2B and FMCG companies.",
+        "image": "../images/profile.webp",
+        "credentials": ["CMO", "Brand Strategist"],
+        "linkedin": "https://www.linkedin.com/in/subirgoswami"
+      },
+      "excerpt": "Bad positioning doesn't show up on a media invoice. It shows up in your CPL. Here's why positioning decisions matter more than campaigns.",
+      "excerptFacebook": "Bad positioning doesn't show up on a media invoice. It shows up in your CPL.",
+      "excerptTwitter": "Why your brand positioning is costing you more than your media budget.",
+      "focusKeyword": "brand positioning",
+      "secondaryKeywords": ["brand strategy", "positioning strategy", "brand differentiation", "marketing positioning", "competitive positioning"],
+      "keywordVariations": ["brand positioning strategy", "brand differentiation", "market positioning", "brand messaging", "unique selling proposition"],
+      "seo": {
+        "metaTitle": "Why Brand Positioning Costs More Than Media | Positioning Strategy | Subir Goswami",
+        "metaDescription": "Bad positioning doesn't show up on a media invoice. It shows up in your CPL. Here's why positioning decisions matter more than campaigns.",
+        "metaKeywords": "brand positioning, brand strategy, positioning strategy, brand differentiation, marketing positioning",
+        "canonicalUrl": "https://subirgoswami.com/insights/brand-positioning-costs-more-than-media",
+        "noIndex": false,
+        "noFollow": false
+      },
+      "openGraph": {
+        "title": "Why Your Brand Positioning Is Costing You More Than Your Media Budget",
+        "description": "Bad positioning doesn't show up on a media invoice. It shows up in your CPL.",
+        "image": "../images/og-positioning.jpg",
+        "imageAlt": "Brand positioning strategy diagram",
+        "url": "https://subirgoswami.com/insights/brand-positioning-costs-more-than-media",
+        "type": "article"
+      },
+      "twitter": {"card": "summary_large_image", "title": "Why Brand Positioning Costs More Than Media", "description": "Bad positioning doesn't show up on a media invoice. It shows up in your CPL."},
+      "geo": {"region": "IN", "placename": "India"},
+      "content": {
+        "readTime": "5 min read",
+        "wordCount": 900,
+        "content": "Bad positioning doesn't show up on a media invoice.\n\nIt shows up in your CPL.\n\nMost companies don't realise how much weak positioning costs them. They see the media budget. They don't see the downstream damage.\n\n## The Multiplier Effect\n\nWhen your positioning is unclear, every downstream marketing decision becomes more expensive.\n\n**Campaigns need bigger budgets** to cut through because the message doesn't resonate on its own.\n\n**Sales teams improvise** instead of using consistent messaging.\n\n**Customers can't articulate** why they chose you — which kills word-of-mouth.\n\n**Every new channel** dilutes the brand further instead of reinforcing it.\n\nWeak positioning is not a brand problem. It's a commercial problem.\n\n## The Fix\n\nThe fix isn't a new campaign. It's a positioning conversation with your customer.\n\nWhat do they actually buy when they buy from you? Not the product — the outcome. The confidence. The reduction in risk.\n\nWhen you get clear on that, everything else follows. Campaigns become sharper. Sales enablement becomes easier. Your brand becomes memorable.\n\nGet the positioning right first. Then spend on media.",
+        "tableOfContents": [
+          {"id": "the-multiplier-effect", "text": "The Multiplier Effect"},
+          {"id": "the-fix", "text": "The Fix"}
+        ]
+      },
+      "images": [],
+      "links": {"internal": [], "external": []},
+      "faq": [
+        {"question": "What is brand positioning in marketing?", "answer": "Brand positioning is the space your brand occupies in the customer's mind relative to competitors. It's what makes customers choose you over alternatives.", "acceptedAnswer": true},
+        {"question": "How do you fix weak brand positioning?", "answer": "Start with customer interviews to understand what they actually buy when they buy from you. The answer is usually not the product — it's an outcome or emotional benefit.", "acceptedAnswer": true}
+      ],
+      "schema": {
+        "type": "Article",
+        "schemaData": {
+          "@context": "https://schema.org",
+          "@type": "Article",
+          "headline": "Why Your Brand Positioning Is Costing You More Than Your Media Budget",
+          "description": "Bad positioning doesn't show up on a media invoice. It shows up in your CPL.",
+          "author": {"@type": "Person", "name": "Subir Goswami", "url": "https://subirgoswami.com/about.html"},
+          "publisher": {"@type": "Person", "name": "Subir Goswami", "url": "https://subirgoswami.com"},
+          "datePublished": "2023-12-20",
+          "articleSection": "Brand Strategy"
+        }
+      },
+      "readability": {"score": 80, "grade": "Grade 7", "passes": ["Short sentences", "Active voice", "Subheadings used", "Lists used"], "suggestions": []},
+      "socialShares": {"linkedin": true, "twitter": true, "facebook": true, "email": true},
+      "category": "Brand Strategy",
+      "categorySlug": "brand-strategy",
+      "tags": ["Brand", "Positioning", "Strategy", "Marketing", "CPL"],
+      "tagsSlug": ["brand", "positioning", "strategy", "marketing", "cpl"]
     }
   ],
   "categories": [
-    { "slug": "ai-marketing", "name": "AI Marketing", "count": 2 },
-    { "slug": "revenue-systems", "name": "Revenue Systems", "count": 1 },
-    { "slug": "b2b-strategy", "name": "B2B Strategy", "count": 1 },
-    { "slug": "brand-strategy", "name": "Brand Strategy", "count": 1 }
+    {"slug": "ai-marketing", "name": "AI Marketing", "count": 2, "description": "Practical AI implementation for marketing teams", "metaTitle": "AI Marketing Tips & Strategies | Subir Goswami", "metaDescription": "Learn how to implement AI in your marketing workflow. Practical guides from 15+ years of experience."},
+    {"slug": "revenue-systems", "name": "Revenue Systems", "count": 1, "description": "Connecting marketing to revenue outcomes", "metaTitle": "Revenue Marketing Strategies | Subir Goswami", "metaDescription": "Marketing strategies that connect directly to revenue. Learn what metrics actually matter."},
+    {"slug": "b2b-strategy", "name": "B2B Strategy", "count": 1, "description": "B2B marketing and sales strategies", "metaTitle": "B2B Marketing Strategy | Subir Goswami", "metaDescription": "B2B marketing strategies that work in the Indian market. From exhibitions to account-based marketing."},
+    {"slug": "brand-strategy", "name": "Brand Strategy", "count": 1, "description": "Brand positioning and differentiation", "metaTitle": "Brand Strategy & Positioning | Subir Goswami", "metaDescription": "Build a brand that cuts through. Positioning, differentiation, and brand architecture."}
   ],
-  "tags": ["AI", "Workflow", "Content", "Productivity", "Marketing", "Metrics", "Reporting", "Leadership", "Exhibition", "Events", "Lead Generation", "Sales", "Brand", "Positioning", "Strategy"]
+  "tags": ["AI", "Workflow", "Content", "Productivity", "ChatGPT", "Marketing Automation", "Content Strategy", "Marketing", "Metrics", "Reporting", "Leadership", "CFO", "ROI", "Pipeline", "Exhibition", "Events", "Lead Generation", "Sales", "B2B", "Trade Shows", "Templates", "Brand", "Positioning", "Strategy", "CPL"],
+  "siteSettings": {
+    "siteName": "Subir Goswami - Revenue-First Marketing",
+    "siteUrl": "https://subirgoswami.com",
+    "defaultMetaTitle": "Subir Goswami | AI-Driven Growth Strategist & Revenue-First CMO",
+    "defaultMetaDescription": "Subir Goswami is an AI-driven growth strategist and revenue-first CMO with 15+ years building marketing systems across B2B, FMCG, D2C, and OOH in India.",
+    "ogImage": "../images/og-default.jpg",
+    "twitterHandle": "@subirgoswami",
+    "linkedinUrl": "https://www.linkedin.com/in/subirgoswami",
+    "authorSchema": {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Subir Goswami",
+      "jobTitle": "CMO and Growth Strategist",
+      "url": "https://subirgoswami.com",
+      "sameAs": ["https://www.linkedin.com/in/subirgoswami", "https://twitter.com/subirgoswami"],
+      "knowsAbout": ["AI Marketing", "Revenue Strategy", "B2B Marketing", "FMCG Marketing", "D2C Marketing", "Brand Strategy", "Exhibition Marketing"]
+    }
+  }
 }

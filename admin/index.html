@@ -6,106 +6,150 @@
     <title>Blog Admin | Subir Goswami</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        :root {
-            --primary: #2563EB;
-            --success: #10B981;
-            --danger: #EF4444;
-            --warning: #F59E0B;
-            --gray-100: #F3F4F6;
-            --gray-200: #E5E7EB;
-            --gray-300: #D1D5DB;
-            --gray-500: #6B7280;
-            --gray-700: #374151;
-            --gray-900: #111827;
-        }
-        body { font-family: Inter, sans-serif; background: var(--gray-100); color: var(--gray-900); }
-        .admin-header { background: white; padding: 1rem 2rem; border-bottom: 1px solid var(--gray-200); display: flex; justify-content: space-between; align-items: center; }
-        .admin-header h1 { font-size: 1.25rem; }
-        .admin-header .btn { padding: 0.5rem 1rem; border-radius: 6px; border: none; cursor: pointer; font-weight: 500; }
-        .btn-primary { background: var(--primary); color: white; }
-        .btn-success { background: var(--success); color: white; }
-        .btn-danger { background: var(--danger); color: white; }
-        .container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
-        .card { background: white; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-        .form-group { margin-bottom: 1rem; }
-        .form-group label { display: block; font-weight: 500; margin-bottom: 0.5rem; color: var(--gray-700); }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid var(--gray-300); border-radius: 6px; font-size: 0.9375rem; font-family: inherit; }
-        .form-group textarea { min-height: 200px; resize: vertical; }
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-        .checkbox-group { display: flex; align-items: center; gap: 0.5rem; }
-        .checkbox-group input { width: auto; }
-        .btn-group { display: flex; gap: 0.5rem; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { text-align: left; padding: 1rem; border-bottom: 1px solid var(--gray-200); }
-        th { font-weight: 600; color: var(--gray-500); font-size: 0.8125rem; text-transform: uppercase; }
-        .badge { padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 500; }
-        .badge-published { background: #D1FAE5; color: #065F46; }
-        .badge-draft { background: #FEF3C7; color: #92400E; }
-        .badge-featured { background: #DBEAFE; color: #1E40AF; }
-        .actions { display: flex; gap: 0.5rem; }
-        .actions button { padding: 0.5rem 0.75rem; border: 1px solid var(--gray-300); background: white; border-radius: 4px; cursor: pointer; }
-        .actions button:hover { background: var(--gray-100); }
-        .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; }
-        .modal.active { display: flex; align-items: center; justify-content: center; }
-        .modal-content { background: white; border-radius: 8px; padding: 2rem; max-width: 800px; width: 90%; max-height: 90vh; overflow-y: auto; }
-        .modal-header { display: flex; justify-content: space-between; margin-bottom: 1.5rem; }
-        .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
-        .tag { display: inline-block; padding: 0.25rem 0.5rem; background: var(--gray-100); border-radius: 4px; font-size: 0.75rem; margin-right: 0.25rem; margin-bottom: 0.25rem; }
-        .tabs { display: flex; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--gray-200); }
-        .tab { padding: 0.75rem 1rem; border: none; background: none; cursor: pointer; font-weight: 500; color: var(--gray-500); border-bottom: 2px solid transparent; }
-        .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+        *{margin:0;padding:0;box-sizing:border-box}:root{--primary:#2563EB;--success:#10B981;--danger:#EF4444;--warning:#F59E0B;--gray-50:#F9FAFB;--gray-100:#F3F4F6;--gray-200:#E5E7EB;--gray-300:#D1D5DB;--gray-500:#6B7280;--gray-700:#374151;--gray-900:#111827;--score-red:#EF4444;--score-green:#22C55E;--score-yellow:#EAB308}body{font-family:Inter,sans-serif;background:var(--gray-100);color:var(--gray-900);line-height:1.5}.admin-header{background:white;padding:1rem 2rem;border-bottom:1px solid var(--gray-200);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}.admin-header h1{font-size:1.25rem}.btn{padding:0.5rem 1rem;border-radius:6px;border:none;cursor:pointer;font-weight:500;font-size:0.875rem;transition:all 0.2s}.btn:hover{opacity:0.9}.btn-primary{background:var(--primary);color:white}.btn-success{background:var(--success);color:white}.btn-danger{background:var(--danger);color:white}.btn-outline{background:white;border:1px solid var(--gray-300);color:var(--gray-700)}.btn-sm{padding:0.375rem 0.75rem;font-size:0.8125rem}.container{max-width:1400px;margin:0 auto;padding:1.5rem 2rem}.tabs{display:flex;gap:0.25rem;background:white;padding:0.25rem;border-radius:8px;margin-bottom:1.5rem;border:1px solid var(--gray-200)}.tab{padding:0.625rem 1rem;border:none;background:none;cursor:pointer;font-weight:500;color:var(--gray-500);border-radius:6px;font-size:0.875rem}.tab:hover{color:var(--gray-700)}.tab.active{background:var(--primary);color:white}.posts-grid{display:grid;gap:1rem}.post-item{background:white;border-radius:8px;padding:1.25rem;border:1px solid var(--gray-200);display:grid;grid-template-columns:1fr auto auto auto;gap:1rem;align-items:center}.post-item:hover{border-color:var(--primary)}.post-info h3{font-size:1rem;margin-bottom:0.25rem}.post-meta{font-size:0.8125rem;color:var(--gray-500);display:flex;gap:1rem}.badge{padding:0.25rem 0.5rem;border-radius:4px;font-size:0.6875rem;font-weight:600;text-transform:uppercase}.badge-published{background:#D1FAE5;color:#065F46}.badge-draft{background:#FEF3C7;color:#92400E}.badge-featured{background:#DBEAFE;color:#1E40AF}.editor-layout{display:grid;grid-template-columns:1fr 360px;gap:1.5rem}@media(max-width:1100px){.editor-layout{grid-template-columns:1fr}}.editor-main{background:white;border-radius:8px;border:1px solid var(--gray-200);overflow:hidden}.editor-sidebar{display:flex;flex-direction:column;gap:1rem}.panel{background:white;border-radius:8px;border:1px solid var(--gray-200)}.panel-header{padding:1rem;border-bottom:1px solid var(--gray-200);font-weight:600;font-size:0.875rem;display:flex;justify-content:space-between;align-items:center}.panel-body{padding:1rem}.form-group{margin-bottom:1rem}.form-group:last-child{margin-bottom:0}.form-group label{display:block;font-weight:500;margin-bottom:0.375rem;font-size:0.8125rem;color:var(--gray-700)}.form-group input,.form-group select,.form-group textarea{width:100%;padding:0.625rem;border:1px solid var(--gray-300);border-radius:6px;font-size:0.875rem;font-family:inherit;transition:border-color 0.2s}.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,0.1)}.form-group textarea{min-height:120px;resize:vertical}.form-group textarea.code{font-family:'Monaco','Menlo',monospace;font-size:0.8125rem;min-height:200px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:640px){.form-row{grid-template-columns:1fr}}.checkbox-group{display:flex;align-items:center;gap:0.5rem}.checkbox-group input{width:auto}.checkbox-group label{margin-bottom:0;font-weight:400}.seo-score{display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem}.score-circle{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;color:white;flex-shrink:0}.score-circle.red{background:var(--score-red)}.score-circle.orange{background:#F59E0B}.score-circle.yellow{background:var(--score-yellow)}.score-circle.green{background:var(--score-green)}.score-circle.blue{background:var(--primary)}.score-info h4{font-size:0.875rem;margin-bottom:0.125rem}.score-info p{font-size:0.75rem;color:var(--gray-500)}.preview-box{background:var(--gray-50);border-radius:6px;padding:1rem;margin-top:0.5rem}.preview-title{color:#1a0dab;font-size:1.125rem;line-height:1.3;margin-bottom:0.25rem;cursor:pointer}.preview-title:hover{text-decoration:underline}.preview-url{color:#006621;font-size:0.8125rem;margin-bottom:0.25rem}.preview-desc{color:#545454;font-size:0.875rem;line-height:1.4}.keyword-item{display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0;border-bottom:1px solid var(--gray-100);font-size:0.8125rem}.keyword-item:last-child{border-bottom:none}.keyword-badge{padding:0.125rem 0.375rem;border-radius:3px;font-size:0.6875rem;font-weight:600}.keyword-badge.red{background:#FEE2E2;color:#991B1B}.keyword-badge.orange{background:#FEF3C7;color:#92400E}.keyword-badge.green{background:#D1FAE5;color:#065F46}.tags-input{display:flex;flex-wrap:wrap;gap:0.5rem;padding:0.5rem;border:1px solid var(--gray-300);border-radius:6px;min-height:42px}.tags-input:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,0.1)}.tag-chip{display:flex;align-items:center;gap:0.25rem;padding:0.25rem 0.5rem;background:var(--gray-100);border-radius:4px;font-size:0.8125rem}.tag-chip button{background:none;border:none;cursor:pointer;color:var(--gray-500);font-size:1rem;line-height:1}.tag-chip button:hover{color:var(--danger)}.tags-input input{border:none;outline:none;flex:1;min-width:100px;font-size:0.875rem}.faq-item{background:var(--gray-50);border-radius:6px;padding:1rem;margin-bottom:0.75rem}.faq-item input{margin-bottom:0.5rem}.faq-item textarea{min-height:80px}.schema-preview{background:#1e293b;color:#e2e8f0;padding:1rem;border-radius:6px;font-family:'Monaco','Menlo',monospace;font-size:0.75rem;overflow-x:auto;white-space:pre;max-height:200px;overflow-y:auto}.readability-bar{height:8px;background:var(--gray-200);border-radius:4px;overflow:hidden;margin-top:0.5rem}.readability-fill{height:100%;border-radius:4px;transition:width 0.3s}.readability-item{display:flex;align-items:center;gap:0.5rem;font-size:0.75rem}.readability-item .icon{font-size:1rem}.readability-item.pass .icon{color:var(--success)}.readability-item.fail .icon{color:var(--danger)}.hidden{display:none!important}.toast{position:fixed;bottom:2rem;right:2rem;padding:1rem 1.5rem;background:var(--gray-900);color:white;border-radius:8px;font-size:0.875rem;z-index:2000;animation:slideIn 0.3s ease}.toast.success{background:var(--success)}.toast.error{background:var(--danger)}@keyframes slideIn{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
     </style>
 </head>
 <body>
     <header class="admin-header">
-        <h1>Blog Admin</h1>
-        <div>
-            <button class="btn btn-primary" onclick="showPostModal()">+ New Post</button>
-            <a href="../insights.html" class="btn" style="margin-left: 0.5rem;">View Site</a>
+        <h1>📝 Blog Admin — E-E-A-T SEO Optimized</h1>
+        <div class="header-actions">
+            <a href="../insights.html" target="_blank" class="btn btn-outline btn-sm">View Site</a>
+            <button class="btn btn-primary" onclick="newPost()">+ New Post</button>
         </div>
     </header>
 
     <div class="container">
-        <div class="tabs">
-            <button class="tab active" onclick="switchTab('posts')">Posts</button>
-            <button class="tab" onclick="switchTab('new-post')">Quick Add</button>
-        </div>
-
-        <div id="tab-posts">
-            <div class="card">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Title</th>
-                            <th>Category</th>
-                            <th>Tags</th>
-                            <th>Date</th>
-                            <th>Status</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="postsTable"></tbody>
-                </table>
+        <div id="posts-view">
+            <div class="tabs">
+                <button class="tab active" onclick="switchView('all')">All Posts</button>
+                <button class="tab" onclick="switchView('published')">Published</button>
+                <button class="tab" onclick="switchView('drafts')">Drafts</button>
             </div>
+            <div id="posts-list" class="posts-grid"></div>
         </div>
 
-        <div id="tab-new-post" style="display: none;">
-            <div class="card">
-                <h2 style="margin-bottom: 1.5rem;">Quick Add Post</h2>
-                <form id="quickPostForm">
-                    <div class="form-group">
-                        <label>Title</label>
-                        <input type="text" id="qp-title" required>
+        <div id="editor-view" class="editor-layout hidden">
+            <div class="editor-main">
+                <div class="panel">
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label>Post Title *</label>
+                            <input type="text" id="post-title" placeholder="Enter post title..." oninput="updateSEO()">
+                        </div>
+                        <div class="form-group">
+                            <label>URL Slug</label>
+                            <div style="display:flex;gap:0.5rem;">
+                                <span style="padding:0.625rem;background:var(--gray-50);border:1px solid var(--gray-300);border-radius:6px;font-size:0.875rem;color:var(--gray-500);white-space:nowrap;">/insights/</span>
+                                <input type="text" id="post-slug" placeholder="your-seo-friendly-slug" oninput="updateSEO()">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Meta Description (for search results)</label>
+                            <textarea id="post-excerpt" placeholder="Brief summary for search results..." oninput="updateSEO();countChars('excerpt',160)"></textarea>
+                            <div style="display:flex;justify-content:flex-end;font-size:0.75rem;color:var(--gray-500);margin-top:0.25rem;"><span id="excerpt-count">0</span>/160</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Content (Markdown supported: ## for headings, **bold**, *italic*, - lists)</label>
+                            <textarea id="post-content" class="code" placeholder="# Main Heading&#10;&#10;Your content here...&#10;&#10;## Subheading&#10;&#10;- Point 1&#10;- Point 2" oninput="updateSEO()"></textarea>
+                            <div style="font-size:0.75rem;color:var(--gray-500);margin-top:0.25rem;">Word count: <span id="word-count">0</span> | Read time: <span id="read-time">0 min</span></div>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label>Slug (auto-generated if empty)</label>
-                        <input type="text" id="qp-slug">
+                </div>
+            </div>
+
+            <div class="editor-sidebar">
+                <!-- Publish -->
+                <div class="panel">
+                    <div class="panel-header">Publish</div>
+                    <div class="panel-body">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Status</label>
+                                <select id="post-status"><option value="published">Published</option><option value="draft">Draft</option></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="post-date">
+                            </div>
+                        </div>
+                        <div class="checkbox-group" style="margin:1rem 0;"><input type="checkbox" id="post-featured"><label for="post-featured">Featured post</label></div>
+                        <div style="display:flex;gap:0.5rem;">
+                            <button class="btn btn-success" style="flex:1;" onclick="savePost()">Save & Download</button>
+                            <button class="btn btn-outline" onclick="closeEditor()">Cancel</button>
+                        </div>
                     </div>
-                    <div class="form-row">
+                </div>
+
+                <!-- SEO Score -->
+                <div class="panel">
+                    <div class="panel-header">SEO Analysis (E-E-A-T)</div>
+                    <div class="panel-body">
+                        <div class="seo-score">
+                            <div class="score-circle blue" id="seo-score-circle">—</div>
+                            <div class="score-info"><h4>SEO Score</h4><p id="seo-score-text">Add focus keyword</p></div>
+                        </div>
+                        <div id="seo-checks"></div>
+                    </div>
+                </div>
+
+                <!-- Focus Keyword -->
+                <div class="panel">
+                    <div class="panel-header">Keywords</div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label>Focus Keyword *</label>
+                            <input type="text" id="focus-keyword" placeholder="e.g., AI marketing workflow" oninput="updateSEO()">
+                        </div>
+                        <div class="form-group">
+                            <label>Secondary Keywords</label>
+                            <input type="text" id="secondary-keywords" placeholder="keyword 1, keyword 2, keyword 3" oninput="updateSEO()">
+                        </div>
+                        <div id="keyword-analysis"></div>
+                    </div>
+                </div>
+
+                <!-- Google Preview -->
+                <div class="panel">
+                    <div class="panel-header">Google Preview</div>
+                    <div class="panel-body">
+                        <div class="preview-box">
+                            <div class="preview-title" id="preview-title">Post Title</div>
+                            <div class="preview-url" id="preview-url">subirgoswami.com/insights/slug</div>
+                            <div class="preview-desc" id="preview-desc">Meta description will appear here...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social -->
+                <div class="panel">
+                    <div class="panel-header">Social Media</div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label>OG Title</label>
+                            <input type="text" id="og-title" oninput="updateSEO()">
+                        </div>
+                        <div class="form-group">
+                            <label>OG Description</label>
+                            <textarea id="og-desc" oninput="updateSEO()"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>OG Image URL</label>
+                            <input type="text" id="og-image" placeholder="../images/og-image.jpg">
+                        </div>
+                        <div class="form-group">
+                            <label>Twitter Card</label>
+                            <select id="twitter-card"><option value="summary_large_image">Summary Large Image</option><option value="summary">Summary</option></select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categories & Tags -->
+                <div class="panel">
+                    <div class="panel-header">Categories & Tags</div>
+                    <div class="panel-body">
                         <div class="form-group">
                             <label>Category</label>
-                            <select id="qp-category">
+                            <select id="post-category">
                                 <option value="AI Marketing">AI Marketing</option>
                                 <option value="Revenue Systems">Revenue Systems</option>
                                 <option value="B2B Strategy">B2B Strategy</option>
@@ -115,267 +159,288 @@
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>Tags (comma-separated)</label>
-                            <input type="text" id="qp-tags" placeholder="AI, Marketing, Strategy">
+                            <label>Tags</label>
+                            <div class="tags-input" id="tags-container">
+                                <input type="text" id="tag-input" placeholder="Type and press Enter" onkeydown="addTag(event)">
+                            </div>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label>Excerpt</label>
-                        <input type="text" id="qp-excerpt">
-                    </div>
-                    <div class="form-group">
-                        <label>Content (Markdown)</label>
-                        <textarea id="qp-content"></textarea>
-                    </div>
-                    <div class="form-row">
+                </div>
+
+                <!-- Schema -->
+                <div class="panel">
+                    <div class="panel-header">Schema Markup</div>
+                    <div class="panel-body">
                         <div class="form-group">
-                            <label>Read Time</label>
-                            <input type="text" id="qp-readtime" value="5 min read">
+                            <label>Schema Type</label>
+                            <select id="schema-type"><option value="Article">Article</option><option value="BlogPosting">Blog Posting</option><option value="HowTo">How-To</option><option value="FAQPage">FAQ Page</option></select>
                         </div>
-                        <div class="form-group">
-                            <label>Date</label>
-                            <input type="date" id="qp-date">
-                        </div>
+                        <div class="checkbox-group"><input type="checkbox" id="schema-author" checked><label for="schema-author">Include Author (E-E-A-T)</label></div>
+                        <div class="checkbox-group"><input type="checkbox" id="schema-publisher" checked><label for="schema-publisher">Include Publisher</label></div>
+                        <button class="btn btn-outline btn-sm" onclick="generateSchema()" style="margin-top:1rem;width:100%;">Generate Schema</button>
+                        <div id="schema-preview" class="schema-preview hidden"></div>
                     </div>
-                    <div class="form-row">
-                        <div class="form-group checkbox-group">
-                            <input type="checkbox" id="qp-published" checked>
-                            <label for="qp-published">Published</label>
-                        </div>
-                        <div class="form-group checkbox-group">
-                            <input type="checkbox" id="qp-featured">
-                            <label for="qp-featured">Featured</label>
-                        </div>
+                </div>
+
+                <!-- FAQ -->
+                <div class="panel">
+                    <div class="panel-header">FAQ Schema <button class="btn btn-outline btn-sm" onclick="addFAQ()">+ Add</button></div>
+                    <div class="panel-body" id="faq-container">
+                        <p style="font-size:0.8125rem;color:var(--gray-500);">Add FAQs for rich snippets</p>
                     </div>
-                    <button type="submit" class="btn btn-success">Save Post</button>
-                    <button type="button" class="btn" onclick="generateSlug()">Generate Slug</button>
-                </form>
+                </div>
+
+                <!-- Readability -->
+                <div class="panel">
+                    <div class="panel-header">Readability</div>
+                    <div class="panel-body">
+                        <div class="readability-bar"><div class="readability-fill" id="readability-fill" style="width:0%;background:var(--score-yellow);"></div></div>
+                        <p style="font-size:0.75rem;color:var(--gray-500);margin-top:0.5rem;" id="readability-text">Add content to check</p>
+                        <div id="readability-items"></div>
+                    </div>
+                </div>
+
+                <!-- Geo & Advanced -->
+                <div class="panel">
+                    <div class="panel-header">Geo Targeting & Advanced</div>
+                    <div class="panel-body">
+                        <div class="form-row" style="margin-bottom:1rem;">
+                            <div class="form-group"><label>Region</label><select id="geo-region"><option value="IN" selected>India</option><option value="US">US</option><option value="GB">UK</option><option value="GLOBAL">Global</option></select></div>
+                            <div class="form-group"><label>Placename</label><input type="text" id="geo-placename" value="India"></div>
+                        </div>
+                        <div class="form-group"><label>Canonical URL</label><input type="text" id="canonical-url" placeholder="https://..."></div>
+                        <div class="checkbox-group"><input type="checkbox" id="no-index"><label for="no-index">noindex</label></div>
+                        <div class="checkbox-group"><input type="checkbox" id="no-follow"><label for="no-follow">nofollow</label></div>
+                    </div>
+                </div>
+
+                <!-- Author (E-E-A-T) -->
+                <div class="panel">
+                    <div class="panel-header">Author Info (E-E-A-T)</div>
+                    <div class="panel-body">
+                        <div class="form-group"><label>Name</label><input type="text" id="author-name" value="Subir Goswami"></div>
+                        <div class="form-group"><label>Bio</label><textarea id="author-bio" rows="3">CMO and AI-driven growth strategist with 15+ years building marketing systems across B2B, FMCG, D2C, and OOH in India.</textarea></div>
+                        <div class="form-group"><label>Credentials</label><input type="text" id="author-credentials" value="CMO, AI Marketing Specialist, Revenue Strategist"></div>
+                    </div>
+                </div>
+
+                <!-- Social Share -->
+                <div class="panel">
+                    <div class="panel-header">Social Share</div>
+                    <div class="panel-body">
+                        <div class="checkbox-group"><input type="checkbox" id="share-linkedin" checked><label for="share-linkedin">LinkedIn</label></div>
+                        <div class="checkbox-group"><input type="checkbox" id="share-twitter" checked><label for="share-twitter">Twitter/X</label></div>
+                        <div class="checkbox-group"><input type="checkbox" id="share-facebook" checked><label for="share-facebook">Facebook</label></div>
+                        <div class="checkbox-group"><input type="checkbox" id="share-email" checked><label for="share-email">Email</label></div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Edit Modal -->
-    <div id="editModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Edit Post</h2>
-                <button class="modal-close" onclick="closeModal()">×</button>
-            </div>
-            <form id="editPostForm">
-                <input type="hidden" id="edit-id">
-                <div class="form-group">
-                    <label>Title</label>
-                    <input type="text" id="edit-title" required>
-                </div>
-                <div class="form-group">
-                    <label>Slug</label>
-                    <input type="text" id="edit-slug">
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Category</label>
-                        <select id="edit-category">
-                            <option value="AI Marketing">AI Marketing</option>
-                            <option value="Revenue Systems">Revenue Systems</option>
-                            <option value="B2B Strategy">B2B Strategy</option>
-                            <option value="Brand Strategy">Brand Strategy</option>
-                            <option value="Marketing Leadership">Marketing Leadership</option>
-                            <option value="Traditional Marketing">Traditional Marketing</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Tags</label>
-                        <input type="text" id="edit-tags" placeholder="AI, Marketing">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>Excerpt</label>
-                    <input type="text" id="edit-excerpt">
-                </div>
-                <div class="form-group">
-                    <label>Content (Markdown)</label>
-                    <textarea id="edit-content"></textarea>
-                </div>
-                <div class="form-row">
-                    <div class="form-group"><label>Read Time</label><input type="text" id="edit-readtime"></div>
-                    <div class="form-group"><label>Date</label><input type="date" id="edit-date"></div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group checkbox-group">
-                        <input type="checkbox" id="edit-published">
-                        <label for="edit-published">Published</label>
-                    </div>
-                    <div class="form-group checkbox-group">
-                        <input type="checkbox" id="edit-featured">
-                        <label for="edit-featured">Featured</label>
-                    </div>
-                </div>
-                <div class="btn-group">
-                    <button type="submit" class="btn btn-success">Save Changes</button>
-                    <button type="button" class="btn btn-danger" onclick="deletePost()">Delete</button>
-                    <button type="button" class="btn" onclick="closeModal()">Cancel</button>
-                </div>
-            </form>
-        </div>
-    </div>
+    <div id="toast" class="toast hidden"></div>
 
     <script>
-        let posts = [];
+        let posts=[],currentPost=null,currentTags=[],currentFAQs=[];
 
-        async function loadPosts() {
-            try {
-                const res = await fetch('../data/posts.json');
-                const data = await res.json();
-                posts = data.posts;
-                renderPosts();
-            } catch (e) {
-                console.error('Failed to load posts:', e);
-            }
+        async function loadPosts(){
+            try{const r=await fetch('../data/posts.json');const d=await r.json();posts=d.posts;renderPosts('all')}
+            catch(e){showToast('Failed to load','error')}
         }
 
-        function renderPosts() {
-            const tbody = document.getElementById('postsTable');
-            tbody.innerHTML = posts.map(post => `
-                <tr>
-                    <td><strong>${post.title}</strong></td>
-                    <td>${post.category}</td>
-                    <td>${post.tags.map(t => `<span class="tag">${t}</span>`).join('')}</td>
-                    <td>${post.date}</td>
-                    <td>
-                        ${post.published ? '<span class="badge badge-published">Published</span>' : '<span class="badge badge-draft">Draft</span>'}
-                        ${post.featured ? '<span class="badge badge-featured" style="margin-left:0.25rem;">Featured</span>' : ''}
-                    </td>
-                    <td class="actions">
-                        <button onclick="editPost('${post.id}')">Edit</button>
-                        <button onclick="copyPostLink('${post.slug}')">Copy Link</button>
-                    </td>
-                </tr>
-            `).join('');
+        function renderPosts(f='all'){
+            let filtered=f==='all'?posts:f==='published'?posts.filter(p=>p.status==='published'):posts.filter(p=>p.status==='draft'||!p.status);
+            document.getElementById('posts-list').innerHTML=filtered.length?filtered.map(p=>`
+                <div class="post-item">
+                    <div class="post-info"><h3>${p.title}</h3><div class="post-meta"><span>${p.category}</span><span>•</span><span>${p.date}</span><span>•</span><span>${p.content?.readTime||'5 min'}</span></div></div>
+                    <div class="post-meta"><span class="badge ${p.status==='published'?'badge-published':'badge-draft'}">${p.status||'draft'}</span>${p.featured?'<span class="badge badge-featured">Featured</span>':''}</div>
+                    <div class="post-meta">Focus: ${p.focusKeyword||'—'}</div>
+                    <div class="post-meta"><button class="btn btn-outline btn-sm" onclick="editPost('${p.id}')">Edit</button><button class="btn btn-outline btn-sm" onclick="deletePost('${p.id}')" style="color:var(--danger)">Delete</button></div>
+                </div>`).join(''):'<p style="text-align:center;padding:2rem;color:var(--gray-500)">No posts</p>';
         }
 
-        function switchTab(tab) {
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            event.target.classList.add('active');
-            document.getElementById('tab-posts').style.display = tab === 'posts' ? 'block' : 'none';
-            document.getElementById('tab-new-post').style.display = tab === 'new-post' ? 'block' : 'none';
+        function switchView(v){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));event.target.classList.add('active');renderPosts(v)}
+
+        function newPost(){
+            currentPost=null;currentTags=[];currentFAQs=[];
+            document.getElementById('posts-view').classList.add('hidden');
+            document.getElementById('editor-view').classList.remove('hidden');
+            ['post-title','post-slug','post-excerpt','post-content'].forEach(id=>document.getElementById(id).value='');
+            document.getElementById('post-date').value=new Date().toISOString().split('T')[0];
+            document.getElementById('post-status').value='draft';
+            document.getElementById('post-featured').checked=false;
+            document.getElementById('focus-keyword').value='';
+            document.getElementById('secondary-keywords').value='';
+            document.getElementById('tags-container').innerHTML='<input type="text" id="tag-input" placeholder="Type and press Enter" onkeydown="addTag(event)">';
+            document.getElementById('faq-container').innerHTML='<p style="font-size:0.8125rem;color:var(--gray-500)">Add FAQs for rich snippets</p>';
+            updateSEO();
         }
 
-        function showPostModal() {
-            document.getElementById('qp-date').valueAsDate = new Date();
-            switchTab('new-post');
-            document.querySelectorAll('.tab')[1].click();
+        function editPost(id){
+            currentPost=posts.find(p=>p.id===id);if(!currentPost)return;
+            currentTags=currentPost.tags||[];currentFAQs=currentPost.faq||[];
+            document.getElementById('posts-view').classList.add('hidden');
+            document.getElementById('editor-view').classList.remove('hidden');
+            document.getElementById('post-title').value=currentPost.title||'';
+            document.getElementById('post-slug').value=currentPost.slug||'';
+            document.getElementById('post-excerpt').value=currentPost.excerpt||'';
+            document.getElementById('post-content').value=currentPost.content?.content||'';
+            document.getElementById('post-date').value=currentPost.date||'';
+            document.getElementById('post-status').value=currentPost.status||'draft';
+            document.getElementById('post-featured').checked=currentPost.featured||false;
+            document.getElementById('focus-keyword').value=currentPost.focusKeyword||'';
+            document.getElementById('secondary-keywords').value=(currentPost.secondaryKeywords||[]).join(', ');
+            document.getElementById('post-category').value=currentPost.category||'AI Marketing';
+            document.getElementById('og-title').value=currentPost.openGraph?.title||'';
+            document.getElementById('og-desc').value=currentPost.openGraph?.description||'';
+            document.getElementById('og-image').value=currentPost.openGraph?.image||'';
+            document.getElementById('twitter-card').value=currentPost.twitter?.card||'summary_large_image';
+            document.getElementById('geo-region').value=currentPost.geo?.region||'IN';
+            document.getElementById('geo-placename').value=currentPost.geo?.placename||'India';
+            document.getElementById('canonical-url').value=currentPost.seo?.canonicalUrl||'';
+            document.getElementById('no-index').checked=currentPost.seo?.noIndex||false;
+            document.getElementById('no-follow').checked=currentPost.seo?.noFollow||false;
+            document.getElementById('schema-type').value=currentPost.schema?.type||'Article';
+            document.getElementById('author-name').value=currentPost.author?.name||'Subir Goswami';
+            document.getElementById('author-bio').value=currentPost.author?.bio||'';
+            document.getElementById('author-credentials').value=(currentPost.author?.credentials||[]).join(', ');
+            renderTags();renderFAQs();updateSEO();
         }
 
-        function generateSlug() {
-            const title = document.getElementById('qp-title').value;
-            const slug = title.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').trim();
-            document.getElementById('qp-slug').value = slug;
-        }
+        function closeEditor(){document.getElementById('posts-view').classList.remove('hidden');document.getElementById('editor-view').classList.add('hidden');currentPost=null}
 
-        document.getElementById('quickPostForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const post = {
-                id: Date.now().toString(),
-                title: document.getElementById('qp-title').value,
-                slug: document.getElementById('qp-slug').value || generateSlugValue(),
-                category: document.getElementById('qp-category').value,
-                tags: document.getElementById('qp-tags').value.split(',').map(t => t.trim()).filter(Boolean),
-                excerpt: document.getElementById('qp-excerpt').value,
-                content: document.getElementById('qp-content').value,
-                readTime: document.getElementById('qp-readtime').value,
-                date: document.getElementById('qp-date').value,
-                author: 'Subir Goswami',
-                featured: document.getElementById('qp-featured').checked,
-                published: document.getElementById('qp-published').checked
+        function savePost(){
+            const title=document.getElementById('post-title').value.trim();
+            if(!title){showToast('Title required','error');return}
+            const slug=document.getElementById('post-slug').value.trim()||generateSlug(title);
+            const excerpt=document.getElementById('post-excerpt').value.trim();
+            const content=document.getElementById('post-content').value;
+            const focusKeyword=document.getElementById('focus-keyword').value.trim();
+            const words=countWords(content);
+            const post={
+                id:currentPost?.id||Date.now().toString(),
+                title,slug,permalink:`https://subirgoswami.com/insights/${slug}`,
+                status:document.getElementById('post-status').value,
+                featured:document.getElementById('post-featured').checked,
+                date:document.getElementById('post-date').value,
+                dateModified:new Date().toISOString().split('T')[0],
+                excerpt,excerptFacebook:excerpt,excerptTwitter:excerpt,
+                focusKeyword,secondaryKeywords:document.getElementById('secondary-keywords').value.split(',').map(k=>k.trim()).filter(Boolean),
+                seo:{metaTitle:title+' | Subir Goswami',metaDescription:excerpt,canonicalUrl:document.getElementById('canonical-url').value||`https://subirgoswami.com/insights/${slug}`,noIndex:document.getElementById('no-index').checked,noFollow:document.getElementById('no-follow').checked},
+                openGraph:{title:document.getElementById('og-title').value||title,description:document.getElementById('og-desc').value||excerpt,image:document.getElementById('og-image').value,type:'article',locale:'en_IN'},
+                twitter:{card:document.getElementById('twitter-card').value,title:title,description:excerpt},
+                geo:{region:document.getElementById('geo-region').value,placename:document.getElementById('geo-placename').value},
+                content:{readTime:`${Math.ceil(words/200)} min read`,wordCount:words,content,tableOfContents:extractHeadings(content)},
+                images:[],links:{internal:[],external:[]},faq:currentFAQs,
+                schema:{type:document.getElementById('schema-type').value,schemaData:generateSchemaData()},
+                readability:analyzeReadability(content),
+                socialShares:{linkedin:document.getElementById('share-linkedin').checked,twitter:document.getElementById('share-twitter').checked,facebook:document.getElementById('share-facebook').checked,email:document.getElementById('share-email').checked},
+                category:document.getElementById('post-category').value,categorySlug:document.getElementById('post-category').value.toLowerCase().replace(/\s+/g,'-'),
+                tags:currentTags,tagsSlug:currentTags.map(t=>t.toLowerCase().replace(/\s+/g,'-')),
+                author:{name:document.getElementById('author-name').value,slug:'subir-goswami',bio:document.getElementById('author-bio').value,image:'../images/profile.webp',credentials:document.getElementById('author-credentials').value.split(',').map(c=>c.trim()),linkedin:'https://www.linkedin.com/in/subirgoswami'}
             };
-            posts.push(post);
-            savePosts();
-            e.target.reset();
-            document.getElementById('qp-date').valueAsDate = new Date();
-            alert('Post saved! Download data/posts.json to update the site.');
-        });
-
-        function generateSlugValue() {
-            const title = document.getElementById('qp-title').value;
-            return title.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').trim();
+            if(currentPost){const i=posts.findIndex(p=>p.id===currentPost.id);if(i!==-1)posts[i]=post}else posts.unshift(post);
+            downloadJSON();showToast('Post saved! Download posts.json','success');closeEditor();renderPosts('all');
         }
 
-        function editPost(id) {
-            const post = posts.find(p => p.id === id);
-            if (!post) return;
-            document.getElementById('edit-id').value = post.id;
-            document.getElementById('edit-title').value = post.title;
-            document.getElementById('edit-slug').value = post.slug;
-            document.getElementById('edit-category').value = post.category;
-            document.getElementById('edit-tags').value = post.tags.join(', ');
-            document.getElementById('edit-excerpt').value = post.excerpt;
-            document.getElementById('edit-content').value = post.content;
-            document.getElementById('edit-readtime').value = post.readTime;
-            document.getElementById('edit-date').value = post.date;
-            document.getElementById('edit-published').checked = post.published;
-            document.getElementById('edit-featured').checked = post.featured;
-            document.getElementById('editModal').classList.add('active');
+        function deletePost(id){if(!confirm('Delete?'))return;posts=posts.filter(p=>p.id!==id);downloadJSON();showToast('Deleted','success');renderPosts('all')}
+
+        function downloadJSON(){
+            const blob=new Blob([JSON.stringify({posts,categories:[],tags:[],siteSettings:{}},null,2)],{type:'application/json'});
+            const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='posts.json';a.click();
         }
 
-        document.getElementById('editPostForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const id = document.getElementById('edit-id').value;
-            const idx = posts.findIndex(p => p.id === id);
-            if (idx !== -1) {
-                posts[idx] = {
-                    ...posts[idx],
-                    title: document.getElementById('edit-title').value,
-                    slug: document.getElementById('edit-slug').value,
-                    category: document.getElementById('edit-category').value,
-                    tags: document.getElementById('edit-tags').value.split(',').map(t => t.trim()).filter(Boolean),
-                    excerpt: document.getElementById('edit-excerpt').value,
-                    content: document.getElementById('edit-content').value,
-                    readTime: document.getElementById('edit-readtime').value,
-                    date: document.getElementById('edit-date').value,
-                    published: document.getElementById('edit-published').checked,
-                    featured: document.getElementById('edit-featured').checked
-                };
-                savePosts();
-                closeModal();
-            }
-        });
+        function addTag(e){if(e.key==='Enter'){e.preventDefault();const t=document.getElementById('tag-input').value.trim();if(t&&!currentTags.includes(t)){currentTags.push(t);renderTags()}document.getElementById('tag-input').value=''}}
+        function removeTag(t){currentTags=currentTags.filter(x=>x!==t);renderTags()}
+        function renderTags(){document.getElementById('tags-container').innerHTML=currentTags.map(t=>`<span class="tag-chip">${t}<button onclick="removeTag('${t}')">×</button></span>`).join('')+'<input type="text" id="tag-input" placeholder="Type and press Enter" onkeydown="addTag(event)">';}
+        function addFAQ(){currentFAQs.push({question:'',answer:'',acceptedAnswer:true});renderFAQs()}
+        function removeFAQ(i){currentFAQs.splice(i,1);renderFAQs()}
+        function renderFAQs(){document.getElementById('faq-container').innerHTML=currentFAQs.length?currentFAQs.map((f,i)=>`<div class="faq-item"><input type="text" placeholder="Question" value="${f.question}" onchange="currentFAQs[${i}].question=this.value"><textarea placeholder="Answer" onchange="currentFAQs[${i}].answer=this.value">${f.answer}</textarea><button class="btn btn-sm btn-outline" onclick="removeFAQ(${i})" style="margin-top:0.5rem;color:var(--danger)">Remove</button></div>`).join(''):'<p style="font-size:0.8125rem;color:var(--gray-500)">Add FAQs for rich snippets</p>';}
 
-        function deletePost() {
-            if (!confirm('Delete this post?')) return;
-            const id = document.getElementById('edit-id').value;
-            posts = posts.filter(p => p.id !== id);
-            savePosts();
-            closeModal();
+        function updateSEO(){
+            const title=document.getElementById('post-title').value;
+            const slug=document.getElementById('post-slug').value||generateSlug(title);
+            const excerpt=document.getElementById('post-excerpt').value;
+            const content=document.getElementById('post-content').value;
+            const focus=document.getElementById('focus-keyword').value.toLowerCase();
+            const secondary=document.getElementById('secondary-keywords').value.toLowerCase();
+            document.getElementById('preview-title').textContent=title||'Post Title';
+            document.getElementById('preview-url').textContent=`subirgoswami.com/insights/${slug}`;
+            document.getElementById('preview-desc').textContent=excerpt||'Meta description will appear here...';
+            const words=countWords(content);
+            document.getElementById('word-count').textContent=words;
+            document.getElementById('read-time').textContent=`${Math.ceil(words/200)} min`;
+            countChars('excerpt',160);
+            if(!document.getElementById('og-title').value)document.getElementById('og-title').value=title;
+            if(!document.getElementById('og-desc').value)document.getElementById('og-desc').value=excerpt;
+            calculateSEOScore(title,slug,excerpt,content,focus,secondary);
+            analyzeKeywords(content,focus,secondary);
+            updateReadability(content);
         }
 
-        function closeModal() {
-            document.getElementById('editModal').classList.remove('active');
+        function calculateSEOScore(title,slug,excerpt,content,focus,secondary){
+            let score=0;const checks=[];
+            if(title.length>0){score+=10;checks.push({n:'Title added',p:true})}else checks.push({n:'Title added',p:false});
+            if(title.length>=30&&title.length<=60){score+=15;checks.push({n:'Title 30-60 chars',p:true})}else if(title.length>0)checks.push({n:'Title 30-60 chars',p:false});
+            if(focus&&title.toLowerCase().includes(focus)){score+=15;checks.push({n:'Focus in title',p:true})}else if(focus)checks.push({n:'Focus in title',p:false});
+            if(slug.length>0){score+=10;checks.push({n:'URL slug set',p:true})}else checks.push({n:'URL slug set',p:false});
+            if(focus&&slug.toLowerCase().includes(focus.replace(/\s+/g,'-'))){score+=10;checks.push({n:'Focus in URL',p:true})}else if(focus)checks.push({n:'Focus in URL',p:false});
+            if(excerpt.length>=120&&excerpt.length<=160){score+=15;checks.push({n:'Meta 120-160 chars',p:true})}else if(excerpt.length>0)checks.push({n:'Meta 120-160 chars',p:false});
+            if(focus&&excerpt.toLowerCase().includes(focus)){score+=10;checks.push({n:'Focus in meta',p:true})}else if(focus)checks.push({n:'Focus in meta',p:false});
+            if(content.length>300){score+=10;checks.push({n:'Content >300 words',p:true})}else checks.push({n:'Content >300 words',p:false});
+            if(focus&&content.toLowerCase().includes(focus)){score+=10;checks.push({n:'Focus in content',p:true})}else if(focus)checks.push({n:'Focus in content',p:false});
+            const circle=document.getElementById('seo-score-circle');
+            const text=document.getElementById('seo-score-text');
+            circle.textContent=score;
+            circle.className='score-circle '+(score>=80?'green':score>=60?'yellow':score>=40?'orange':'red');
+            text.textContent=score>=80?'Great!':score>=60?'Good':score>=40?'Needs work':'Add content';
+            document.getElementById('seo-checks').innerHTML=checks.map(c=>`<div class="keyword-item"><span>${c.n}</span><span class="keyword-badge ${c.p?'green':'red'}">${c.p?'✓':'✗'}</span></div>`).join('');
         }
 
-        function copyPostLink(slug) {
-            navigator.clipboard.writeText(window.location.origin + '/insights/' + slug + '.html');
+        function analyzeKeywords(content,focus,secondary){
+            const keywords=[];
+            if(focus){const c=(content.toLowerCase().match(new RegExp(focus,'g'))||[]).length;keywords.push({n:focus,c,cnt:c>0?((c/countWords(content))*100).toFixed(2):0})}
+            secondary.split(',').forEach(k=>{const t=k.trim();if(t){const c=(content.toLowerCase().match(new RegExp(t,'g'))||[]).length;keywords.push({n:t,c,cnt:c>0?((c/countWords(content))*100).toFixed(2):0})}});
+            document.getElementById('keyword-analysis').innerHTML=keywords.length?keywords.map(k=>`<div class="keyword-item"><span>${k.n}</span><span><span class="keyword-badge ${k.cnt>0&&k.cnt<=3?'green':k.cnt>3?'orange':'red'}">${k.cnt}%</span></span></div>`).join(''):'<p style="font-size:0.75rem;color:var(--gray-500)">Add focus keyword</p>';
         }
 
-        async function savePosts() {
-            renderPosts();
-            const data = { posts, categories: getCategories(), tags: getAllTags() };
-            console.log('Updated data (download to update):', data);
-            alert('Data updated. Copy from console or implement backend save.');
+        function updateReadability(content){
+            const r=analyzeReadability(content);
+            document.getElementById('readability-fill').style.width=r.score+'%';
+            document.getElementById('readability-fill').style.background=r.score>=70?'var(--score-green)':r.score>=50?'var(--score-yellow)':'var(--score-red)';
+            document.getElementById('readability-text').textContent=`Score: ${r.score}/100 (${r.grade})`;
+            document.getElementById('readability-items').innerHTML=r.passes.map(p=>`<div class="readability-item pass"><span class="icon">✓</span>${p}</div>`).join('')+(r.suggestions||[]).map(s=>`<div class="readability-item fail"><span class="icon">✗</span>${s}</div>`).join('');
         }
 
-        function getCategories() {
-            const cats = {};
-            posts.forEach(p => { cats[p.category] = (cats[p.category] || 0) + 1; });
-            return Object.entries(cats).map(([name, count]) => ({ 
-                slug: name.toLowerCase().replace(/\s+/g, '-'), 
-                name, 
-                count 
-            }));
+        function analyzeReadability(content){
+            const words=content.split(/\s+/).filter(w=>w.length>0);
+            const sentences=content.split(/[.!?]+/).filter(s=>s.trim().length>0);
+            const avg=words.length/Math.max(sentences.length,1);
+            let score=100;const passes=[],suggestions=[];
+            if(avg<=20)passes.push('Short sentences');else suggestions.push('Use shorter sentences');
+            if(content.includes('##')||content.includes('###'))passes.push('Subheadings used');else suggestions.push('Add subheadings');
+            if(content.includes('- ')||content.includes('1.'))passes.push('Lists used');else suggestions.push('Add lists');
+            score=Math.min(100,40+(passes.length*15)+(15-suggestions.length*5));
+            return{score:Math.round(score),grade:score>=80?'Grade 6':score>=60?'Grade 8':'Grade 10',passes,suggestions};
         }
 
-        function getAllTags() {
-            return [...new Set(posts.flatMap(p => p.tags))];
+        function generateSlug(t){return t.toLowerCase().replace(/[^\w\s-]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-').trim()}
+        function countWords(t){return t.split(/\s+/).filter(w=>w.length>0).length}
+        function countChars(f,max){document.getElementById(f+'-count').textContent=document.getElementById('post-'+f).value.length}
+        function extractHeadings(c){const h=[];c.split('\n').forEach(l=>{if(l.startsWith('## '))h.push({id:generateSlug(l.replace('## ','')),text:l.replace('## ','')})});return h}
+
+        function generateSchema(){
+            const title=document.getElementById('post-title').value;
+            const excerpt=document.getElementById('post-excerpt').value;
+            const date=document.getElementById('post-date').value;
+            const type=document.getElementById('schema-type').value;
+            const schema={"@context":"https://schema.org","@type":type,headline:title,description:excerpt,datePublished:date,dateModified:new Date().toISOString().split('T')[0],author:{"@type":"Person",name:"Subir Goswami",url:"https://subirgoswami.com/about.html",jobTitle:"CMO and Growth Strategist",knowsAbout:["AI Marketing","Revenue Strategy","B2B Marketing","FMCG Marketing"]},publisher:{"@type":"Person",name:"Subir Goswami",url:"https://subirgoswami.com"}};
+            if(currentFAQs.length>0){schema.mainEntity={"@type":"FAQPage",mainEntity:currentFAQs.map(f=>({"@type":"Question",name:f.question,acceptedAnswer:{"@type":"Answer",text:f.answer}}))}}
+            document.getElementById('schema-preview').textContent=JSON.stringify(schema,null,2);
+            document.getElementById('schema-preview').classList.remove('hidden');
         }
+
+        function showToast(m,t=''){const e=document.getElementById('toast');e.textContent=m;e.className='toast '+t;e.classList.remove('hidden');setTimeout(()=>e.classList.add('hidden'),3000)}
 
         loadPosts();
     </script>
