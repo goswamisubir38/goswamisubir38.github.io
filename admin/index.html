@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Admin | Subir Goswami</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #2563EB;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-500: #6B7280;
+            --gray-700: #374151;
+            --gray-900: #111827;
+        }
+        body { font-family: Inter, sans-serif; background: var(--gray-100); color: var(--gray-900); }
+        .admin-header { background: white; padding: 1rem 2rem; border-bottom: 1px solid var(--gray-200); display: flex; justify-content: space-between; align-items: center; }
+        .admin-header h1 { font-size: 1.25rem; }
+        .admin-header .btn { padding: 0.5rem 1rem; border-radius: 6px; border: none; cursor: pointer; font-weight: 500; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+        .card { background: white; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; font-weight: 500; margin-bottom: 0.5rem; color: var(--gray-700); }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.75rem; border: 1px solid var(--gray-300); border-radius: 6px; font-size: 0.9375rem; font-family: inherit; }
+        .form-group textarea { min-height: 200px; resize: vertical; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .checkbox-group { display: flex; align-items: center; gap: 0.5rem; }
+        .checkbox-group input { width: auto; }
+        .btn-group { display: flex; gap: 0.5rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { text-align: left; padding: 1rem; border-bottom: 1px solid var(--gray-200); }
+        th { font-weight: 600; color: var(--gray-500); font-size: 0.8125rem; text-transform: uppercase; }
+        .badge { padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 500; }
+        .badge-published { background: #D1FAE5; color: #065F46; }
+        .badge-draft { background: #FEF3C7; color: #92400E; }
+        .badge-featured { background: #DBEAFE; color: #1E40AF; }
+        .actions { display: flex; gap: 0.5rem; }
+        .actions button { padding: 0.5rem 0.75rem; border: 1px solid var(--gray-300); background: white; border-radius: 4px; cursor: pointer; }
+        .actions button:hover { background: var(--gray-100); }
+        .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; }
+        .modal.active { display: flex; align-items: center; justify-content: center; }
+        .modal-content { background: white; border-radius: 8px; padding: 2rem; max-width: 800px; width: 90%; max-height: 90vh; overflow-y: auto; }
+        .modal-header { display: flex; justify-content: space-between; margin-bottom: 1.5rem; }
+        .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+        .tag { display: inline-block; padding: 0.25rem 0.5rem; background: var(--gray-100); border-radius: 4px; font-size: 0.75rem; margin-right: 0.25rem; margin-bottom: 0.25rem; }
+        .tabs { display: flex; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--gray-200); }
+        .tab { padding: 0.75rem 1rem; border: none; background: none; cursor: pointer; font-weight: 500; color: var(--gray-500); border-bottom: 2px solid transparent; }
+        .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+    </style>
+</head>
+<body>
+    <header class="admin-header">
+        <h1>Blog Admin</h1>
+        <div>
+            <button class="btn btn-primary" onclick="showPostModal()">+ New Post</button>
+            <a href="../insights.html" class="btn" style="margin-left: 0.5rem;">View Site</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('posts')">Posts</button>
+            <button class="tab" onclick="switchTab('new-post')">Quick Add</button>
+        </div>
+
+        <div id="tab-posts">
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Tags</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="postsTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="tab-new-post" style="display: none;">
+            <div class="card">
+                <h2 style="margin-bottom: 1.5rem;">Quick Add Post</h2>
+                <form id="quickPostForm">
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" id="qp-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Slug (auto-generated if empty)</label>
+                        <input type="text" id="qp-slug">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="qp-category">
+                                <option value="AI Marketing">AI Marketing</option>
+                                <option value="Revenue Systems">Revenue Systems</option>
+                                <option value="B2B Strategy">B2B Strategy</option>
+                                <option value="Brand Strategy">Brand Strategy</option>
+                                <option value="Marketing Leadership">Marketing Leadership</option>
+                                <option value="Traditional Marketing">Traditional Marketing</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tags (comma-separated)</label>
+                            <input type="text" id="qp-tags" placeholder="AI, Marketing, Strategy">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Excerpt</label>
+                        <input type="text" id="qp-excerpt">
+                    </div>
+                    <div class="form-group">
+                        <label>Content (Markdown)</label>
+                        <textarea id="qp-content"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Read Time</label>
+                            <input type="text" id="qp-readtime" value="5 min read">
+                        </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="qp-date">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="qp-published" checked>
+                            <label for="qp-published">Published</label>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" id="qp-featured">
+                            <label for="qp-featured">Featured</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success">Save Post</button>
+                    <button type="button" class="btn" onclick="generateSlug()">Generate Slug</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Post</h2>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <form id="editPostForm">
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="edit-title" required>
+                </div>
+                <div class="form-group">
+                    <label>Slug</label>
+                    <input type="text" id="edit-slug">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="edit-category">
+                            <option value="AI Marketing">AI Marketing</option>
+                            <option value="Revenue Systems">Revenue Systems</option>
+                            <option value="B2B Strategy">B2B Strategy</option>
+                            <option value="Brand Strategy">Brand Strategy</option>
+                            <option value="Marketing Leadership">Marketing Leadership</option>
+                            <option value="Traditional Marketing">Traditional Marketing</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tags</label>
+                        <input type="text" id="edit-tags" placeholder="AI, Marketing">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Excerpt</label>
+                    <input type="text" id="edit-excerpt">
+                </div>
+                <div class="form-group">
+                    <label>Content (Markdown)</label>
+                    <textarea id="edit-content"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Read Time</label><input type="text" id="edit-readtime"></div>
+                    <div class="form-group"><label>Date</label><input type="date" id="edit-date"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="edit-published">
+                        <label for="edit-published">Published</label>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="edit-featured">
+                        <label for="edit-featured">Featured</label>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-success">Save Changes</button>
+                    <button type="button" class="btn btn-danger" onclick="deletePost()">Delete</button>
+                    <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let posts = [];
+
+        async function loadPosts() {
+            try {
+                const res = await fetch('../data/posts.json');
+                const data = await res.json();
+                posts = data.posts;
+                renderPosts();
+            } catch (e) {
+                console.error('Failed to load posts:', e);
+            }
+        }
+
+        function renderPosts() {
+            const tbody = document.getElementById('postsTable');
+            tbody.innerHTML = posts.map(post => `
+                <tr>
+                    <td><strong>${post.title}</strong></td>
+                    <td>${post.category}</td>
+                    <td>${post.tags.map(t => `<span class="tag">${t}</span>`).join('')}</td>
+                    <td>${post.date}</td>
+                    <td>
+                        ${post.published ? '<span class="badge badge-published">Published</span>' : '<span class="badge badge-draft">Draft</span>'}
+                        ${post.featured ? '<span class="badge badge-featured" style="margin-left:0.25rem;">Featured</span>' : ''}
+                    </td>
+                    <td class="actions">
+                        <button onclick="editPost('${post.id}')">Edit</button>
+                        <button onclick="copyPostLink('${post.slug}')">Copy Link</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('tab-posts').style.display = tab === 'posts' ? 'block' : 'none';
+            document.getElementById('tab-new-post').style.display = tab === 'new-post' ? 'block' : 'none';
+        }
+
+        function showPostModal() {
+            document.getElementById('qp-date').valueAsDate = new Date();
+            switchTab('new-post');
+            document.querySelectorAll('.tab')[1].click();
+        }
+
+        function generateSlug() {
+            const title = document.getElementById('qp-title').value;
+            const slug = title.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').trim();
+            document.getElementById('qp-slug').value = slug;
+        }
+
+        document.getElementById('quickPostForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const post = {
+                id: Date.now().toString(),
+                title: document.getElementById('qp-title').value,
+                slug: document.getElementById('qp-slug').value || generateSlugValue(),
+                category: document.getElementById('qp-category').value,
+                tags: document.getElementById('qp-tags').value.split(',').map(t => t.trim()).filter(Boolean),
+                excerpt: document.getElementById('qp-excerpt').value,
+                content: document.getElementById('qp-content').value,
+                readTime: document.getElementById('qp-readtime').value,
+                date: document.getElementById('qp-date').value,
+                author: 'Subir Goswami',
+                featured: document.getElementById('qp-featured').checked,
+                published: document.getElementById('qp-published').checked
+            };
+            posts.push(post);
+            savePosts();
+            e.target.reset();
+            document.getElementById('qp-date').valueAsDate = new Date();
+            alert('Post saved! Download data/posts.json to update the site.');
+        });
+
+        function generateSlugValue() {
+            const title = document.getElementById('qp-title').value;
+            return title.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').trim();
+        }
+
+        function editPost(id) {
+            const post = posts.find(p => p.id === id);
+            if (!post) return;
+            document.getElementById('edit-id').value = post.id;
+            document.getElementById('edit-title').value = post.title;
+            document.getElementById('edit-slug').value = post.slug;
+            document.getElementById('edit-category').value = post.category;
+            document.getElementById('edit-tags').value = post.tags.join(', ');
+            document.getElementById('edit-excerpt').value = post.excerpt;
+            document.getElementById('edit-content').value = post.content;
+            document.getElementById('edit-readtime').value = post.readTime;
+            document.getElementById('edit-date').value = post.date;
+            document.getElementById('edit-published').checked = post.published;
+            document.getElementById('edit-featured').checked = post.featured;
+            document.getElementById('editModal').classList.add('active');
+        }
+
+        document.getElementById('editPostForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('edit-id').value;
+            const idx = posts.findIndex(p => p.id === id);
+            if (idx !== -1) {
+                posts[idx] = {
+                    ...posts[idx],
+                    title: document.getElementById('edit-title').value,
+                    slug: document.getElementById('edit-slug').value,
+                    category: document.getElementById('edit-category').value,
+                    tags: document.getElementById('edit-tags').value.split(',').map(t => t.trim()).filter(Boolean),
+                    excerpt: document.getElementById('edit-excerpt').value,
+                    content: document.getElementById('edit-content').value,
+                    readTime: document.getElementById('edit-readtime').value,
+                    date: document.getElementById('edit-date').value,
+                    published: document.getElementById('edit-published').checked,
+                    featured: document.getElementById('edit-featured').checked
+                };
+                savePosts();
+                closeModal();
+            }
+        });
+
+        function deletePost() {
+            if (!confirm('Delete this post?')) return;
+            const id = document.getElementById('edit-id').value;
+            posts = posts.filter(p => p.id !== id);
+            savePosts();
+            closeModal();
+        }
+
+        function closeModal() {
+            document.getElementById('editModal').classList.remove('active');
+        }
+
+        function copyPostLink(slug) {
+            navigator.clipboard.writeText(window.location.origin + '/insights/' + slug + '.html');
+        }
+
+        async function savePosts() {
+            renderPosts();
+            const data = { posts, categories: getCategories(), tags: getAllTags() };
+            console.log('Updated data (download to update):', data);
+            alert('Data updated. Copy from console or implement backend save.');
+        }
+
+        function getCategories() {
+            const cats = {};
+            posts.forEach(p => { cats[p.category] = (cats[p.category] || 0) + 1; });
+            return Object.entries(cats).map(([name, count]) => ({ 
+                slug: name.toLowerCase().replace(/\s+/g, '-'), 
+                name, 
+                count 
+            }));
+        }
+
+        function getAllTags() {
+            return [...new Set(posts.flatMap(p => p.tags))];
+        }
+
+        loadPosts();
+    </script>
+</body>
+</html>
