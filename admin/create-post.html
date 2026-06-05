@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Post Creator | Subir Goswami</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--accent:#FF4D00;--dark:#1A1A1A;--gray:#6B6B6B;--bg:#f5f5f5;--white:#fff}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--dark);line-height:1.6}
+        .header{background:var(--white);padding:1rem 2rem;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+        .header h1{font-size:1.25rem}
+        .header h1 span{color:var(--accent)}
+        .container{max-width:800px;margin:2rem auto;padding:0 1.5rem}
+        .card{background:var(--white);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+        .card h2{font-size:1rem;font-weight:600;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:1px solid #eee}
+        .field{margin-bottom:1rem}
+        .field label{display:block;font-weight:500;font-size:0.875rem;margin-bottom:0.5rem;color:var(--gray)}
+        .field input,.field select,.field textarea{width:100%;padding:0.75rem 1rem;border:2px solid #eee;border-radius:8px;font-size:1rem;font-family:inherit;transition:border-color 0.2s}
+        .field input:focus,.field textarea:focus{outline:none;border-color:var(--accent)}
+        .field textarea{min-height:200px;resize:vertical;font-family:'Cormorant Garamond',serif;font-size:1.125rem;line-height:1.8}
+        .field small{display:block;margin-top:0.25rem;color:var(--gray);font-size:0.75rem}
+        .tips{background:#f8f8f8;padding:0.75rem 1rem;border-radius:8px;margin-bottom:1rem;font-size:0.8125rem}
+        .tips code{background:#eee;padding:0.125rem 0.375rem;border-radius:4px;font-family:monospace}
+        .tags-input{display:flex;flex-wrap:wrap;gap:0.5rem;padding:0.75rem;border:2px solid #eee;border-radius:8px;min-height:52px}
+        .tags-input:focus-within{border-color:var(--accent)}
+        .tag{display:flex;align-items:center;gap:0.25rem;padding:0.375rem 0.75rem;background:var(--accent);color:white;border-radius:100px;font-size:0.8125rem}
+        .tag button{background:none;border:none;color:white;cursor:pointer;font-size:1rem;line-height:1}
+        .tags-input input{border:none;outline:none;flex:1;min-width:100px;font-size:0.875rem;padding:0.25rem}
+        .btn{padding:0.75rem 1.5rem;border-radius:8px;font-weight:600;font-size:0.9375rem;cursor:pointer;border:none;transition:all 0.2s;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem}
+        .btn-primary{background:var(--accent);color:white}
+        .btn-primary:hover{background:#e64500}
+        .btn-outline{background:white;border:2px solid #eee;color:var(--dark)}
+        .btn-outline:hover{border-color:var(--accent)}
+        .actions{display:flex;gap:1rem;margin-top:1rem}
+        .toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--dark);color:white;padding:1rem 2rem;border-radius:8px;font-size:0.9375rem;transition:transform 0.3s;z-index:1000}
+        .toast.show{transform:translateX(-50%) translateY(0)}
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>✍️ Quick Post Creator</h1>
+        <a href="index.html" class="btn btn-outline">← Back</a>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>📝 Post Details</h2>
+            <div class="field">
+                <label>Post Title *</label>
+                <input type="text" id="title" placeholder="Enter your compelling post title...">
+            </div>
+            <div class="field">
+                <label>URL Slug</label>
+                <input type="text" id="slug" placeholder="auto-generated-from-title">
+                <small>Leave empty to auto-generate from title</small>
+            </div>
+            <div class="field">
+                <label>Category</label>
+                <select id="category">
+                    <option value="AI Marketing">🤖 AI Marketing</option>
+                    <option value="Revenue Systems">📊 Revenue Systems</option>
+                    <option value="B2B Strategy">🏢 B2B Strategy</option>
+                    <option value="Brand Strategy">🎯 Brand Strategy</option>
+                    <option value="Marketing Leadership">👔 Marketing Leadership</option>
+                    <option value="Traditional Marketing">📺 Traditional Marketing</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>Excerpt / Summary *</label>
+                <input type="text" id="excerpt" placeholder="Brief summary for search results...">
+                <small id="excerptCount">0/160 characters</small>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>✏️ Content</h2>
+            <div class="tips">
+                <strong>Formatting:</strong> Use <code>## Heading</code> for sections, <code>**bold**</code> for emphasis, <code>- item</code> for bullets
+            </div>
+            <div class="field">
+                <label>Post Content</label>
+                <textarea id="content" placeholder="Start writing your post here...
+
+## First Section
+Your content with **bold text** and regular paragraphs.
+
+- Bullet point one
+- Bullet point two
+
+## Second Section
+More content..."></textarea>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🏷️ Tags</h2>
+            <div class="field">
+                <div class="tags-input" id="tagsContainer">
+                    <input type="text" id="tagInput" placeholder="Type tag and press Enter...">
+                </div>
+                <small>Add tags like: AI, Marketing, Strategy</small>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-primary" onclick="generatePost()">🚀 Generate HTML Post</button>
+            <button class="btn btn-outline" onclick="saveJSON()">📄 Save as JSON</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let tags = [];
+        
+        // Generate slug from title
+        document.getElementById('title').addEventListener('blur', function() {
+            if (!document.getElementById('slug').value) {
+                document.getElementById('slug').value = this.value.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').trim();
+            }
+        });
+        
+        // Update excerpt count
+        document.getElementById('excerpt').addEventListener('input', function() {
+            document.getElementById('excerptCount').textContent = this.value.length + '/160 characters';
+        });
+        
+        // Add tag
+        document.getElementById('tagInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const tag = this.value.trim();
+                if (tag && !tags.includes(tag)) {
+                    tags.push(tag);
+                    renderTags();
+                }
+                this.value = '';
+            }
+        });
+        
+        function removeTag(tag) {
+            tags = tags.filter(t => t !== tag);
+            renderTags();
+        }
+        
+        function renderTags() {
+            const container = document.getElementById('tagsContainer');
+            const input = '<input type="text" id="tagInput" placeholder="Type tag and press Enter...">';
+            const tagHTML = tags.map(t => '<span class="tag">' + t + '<button onclick="removeTag(\'' + t + '\')">×</button></span>').join('');
+            container.innerHTML = tagHTML + input;
+            document.getElementById('tagInput').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const tag = this.value.trim();
+                    if (tag && !tags.includes(tag)) {
+                        tags.push(tag);
+                        renderTags();
+                    }
+                    this.value = '';
+                }
+            });
+        }
+        
+        function generatePost() {
+            const title = document.getElementById('title').value;
+            if (!title) { alert('Please enter a title'); return; }
+            
+            const slug = document.getElementById('slug').value || title.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').trim();
+            const excerpt = document.getElementById('excerpt').value;
+            const category = document.getElementById('category').value;
+            const content = document.getElementById('content').value;
+            const date = new Date().toISOString().split('T')[0];
+            const wordCount = content.split(/\s+/).filter(w => w).length;
+            const readTime = Math.ceil(wordCount / 200) + ' min read';
+            const dateFormatted = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            
+            // Convert markdown to HTML
+            let htmlContent = content
+                .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+                .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.+?)\*/g, '<em>$1</em>')
+                .replace(/^- (.+)$/gm, '<li>$1</li>')
+                .replace(/(<li>.+<\/li>\n?)+/g, '<ul>$&</ul>')
+                .replace(/\n\n/g, '</p><p>')
+                .replace(/^(?!<)(.+)$/gm, '<p>$1</p>')
+                .replace(/<p><\/p>/g, '');
+            
+            const icons = {
+                'AI Marketing': '🤖', 'Revenue Systems': '📊', 'B2B Strategy': '🏢',
+                'Brand Strategy': '🎯', 'Marketing Leadership': '👔', 'Traditional Marketing': '📺'
+            };
+            const icon = icons[category] || '📝';
+            
+            const fullHTML = '<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">\n    <title>' + title + ' | Subir Goswami</title>\n    <meta name="description" content="' + excerpt + '">\n    <meta name="robots" content="index, follow">\n    <link rel="canonical" href="https://subirgoswami.com/insights/' + slug + '">\n    <meta property="og:type" content="article">\n    <meta property="og:title" content="' + title + '">\n    <meta property="og:description" content="' + excerpt + '">\n    <meta property="og:url" content="https://subirgoswami.com/insights/' + slug + '">\n    <meta name="twitter:card" content="summary_large_image">\n    <meta name="geo.region" content="IN">\n    <meta name="geo.placename" content="India">\n    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">\n    <link rel="stylesheet" href="../styles.css">\n    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"' + title + '","description":"' + excerpt + '","datePublished":"' + date + '","author":{"@type":"Person","name":"Subir Goswami"},"publisher":{"@type":"Person","name":"Subir Goswami"}}</' + 'script>\n    <style>\n        :root{--post-accent:#FF4D00;--post-dark:#1A1A1A;--post-gray:#6B6B6B;--font-serif:"Cormorant Garamond",Georgia,serif;--font-sans:"Inter",sans-serif}\n        .reading-progress{position:fixed;top:0;left:0;width:0%;height:4px;background:linear-gradient(90deg,#FF4D00,#FF8C42);z-index:9999;transition:width .1s}\n        .post-hero{min-height:60vh;display:flex;align-items:center;justify-content:center;padding:4rem 1.5rem;background:linear-gradient(180deg,#FFF 0%,#FAFAFA 100%);text-align:center}\n        .post-hero__category{display:inline-flex;padding:.5rem 1.5rem;background:var(--post-dark);color:#fff;border-radius:100px;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:1.5rem}\n        .post-hero__title{font-family:var(--font-serif);font-size:clamp(2rem,5vw,3.5rem);font-weight:600;line-height:1.15;color:var(--post-dark);margin-bottom:1.5rem;max-width:800px}\n        .post-hero__excerpt{font-size:1.25rem;color:var(--post-gray);max-width:600px;margin:0 auto 2rem}\n        .post-hero__meta{display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap}\n        .post-hero__author{display:flex;align-items:center;gap:1rem}\n        .post-hero__author img{width:48px;height:48px;border-radius:50%;object-fit:cover}\n        .post-hero__stats{border-left:1px solid #E5E5E5;padding-left:2rem}\n        .article-container{max-width:720px;margin:0 auto;padding:3rem 1.5rem}\n        .article-content{font-family:var(--font-serif);font-size:1.25rem;line-height:1.85}\n        .article-content h2{font-family:var(--font-sans);font-size:1.75rem;font-weight:600;margin:3rem 0 1.5rem;padding-left:1rem;border-left:4px solid var(--post-accent)}\n        .article-content p{margin-bottom:1.5rem}\n        .article-content p:first-of-type::first-letter{float:left;font-size:4rem;line-height:.8;padding-right:.75rem;padding-top:.25rem;color:var(--post-accent);font-weight:600}\n        .article-content strong{font-weight:600}\n        .article-content ul,.article-content ol{margin:1.5rem 0;padding-left:1.5rem}\n        .article-content li{margin-bottom:.75rem}\n        .article-content ul li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--post-accent);border-radius:50%;margin-right:.75rem}\n        .post-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:3rem 0;padding-top:2rem;border-top:1px solid #E5E5E5}\n        .post-tags a{padding:.5rem 1rem;background:#FAFAFA;border:1px solid #E5E5E5;border-radius:100px;font-size:.8125rem;color:#6B6B6B;text-decoration:none}\n        .post-tags a:hover{background:var(--post-dark);color:#fff}\n        .author-card{background:#fff;border-radius:16px;padding:2rem;margin:3rem 0;box-shadow:0 4px 24px rgba(0,0,0,0.06);display:flex;gap:1.5rem}\n        .author-card img{width:80px;height:80px;border-radius:50%;object-fit:cover}\n        .author-card h3{font-size:1.125rem;margin-bottom:.25rem}\n        .author-card .role{color:var(--post-accent);font-size:.875rem;font-weight:500;margin-bottom:.5rem}\n        .author-card p{font-size:.9375rem;color:var(--post-gray);line-height:1.6}\n        .share-bottom{text-align:center;padding:2rem;background:#FAFAFA;border-radius:16px;margin:2rem 0}\n        .share-bottom h3{font-size:1rem;margin-bottom:1rem}\n        .share-bottom a{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.5rem;border-radius:100px;font-size:.875rem;font-weight:500;text-decoration:none;margin:.25rem}\n        .share-bottom .linkedin{background:#0077B5;color:#fff}\n        .share-bottom .twitter{background:#1DA1F2;color:#fff}\n        .share-bottom .copy{background:var(--post-dark);color:#fff;cursor:pointer;border:none}\n        .nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100}\n        .nav__logo{font-size:1.5rem;font-weight:700;color:var(--post-dark);text-decoration:none}\n        .nav__logo span{color:var(--post-accent)}\n        .nav__menu{display:flex;gap:2rem;list-style:none}\n        .nav__menu a{color:var(--post-gray);text-decoration:none;font-size:.9375rem;font-weight:500}\n        .nav__menu a:hover,.nav__menu a.active{color:var(--post-dark)}\n        .footer{background:var(--post-dark);color:#fff;padding:2rem;text-align:center}\n        @media(max-width:640px){.author-card{flex-direction:column;align-items:center;text-align:center}.post-hero__stats{border-left:none;padding-left:0}}\n    </style>\n</head>\n<body>\n    <div class="reading-progress" id="readingProgress"></div>\n    <header class="header"><nav class="nav"><a href="../index.html" class="nav__logo">Subir<span>.</span></a><ul class="nav__menu"><li><a href="../index.html">Home</a></li><li><a href="../services.html">Services</a></li><li><a href="../about.html">About</a></li><li><a href="../case-studies.html">Case Studies</a></li><li><a href="../insights.html" class="active">Insights</a></li></ul></nav></header>\n    <section class="post-hero"><div><div class="post-hero__category">' + icon + ' ' + category + '</div><h1 class="post-hero__title">' + title + '</h1><p class="post-hero__excerpt">' + excerpt + '</p><div class="post-hero__meta"><div class="post-hero__author"><img src="../images/profile.webp" alt="Subir Goswami"><div><strong>Subir Goswami</strong><div style="font-size:.875rem;color:var(--post-gray)">CMO - Growth Strategist</div></div></div><div class="post-hero__stats"><div style="font-weight:600">' + dateFormatted + '</div><div style="font-size:.75rem;color:var(--post-gray);text-transform:uppercase">Published</div></div><div class="post-hero__stats"><div style="font-weight:600">' + readTime + '</div><div style="font-size:.75rem;color:var(--post-gray);text-transform:uppercase">Read Time</div></div></div></div></section>\n    <div class="article-container"><article class="article-content">' + htmlContent + '</article><div class="post-tags">' + tags.map(t => '<a href="#">' + t + '</a>').join('') + '</div><div class="author-card"><img src="../images/profile.webp" alt="Subir Goswami"><div><h3>Subir Goswami</h3><p class="role">CMO - Growth Strategist</p><p>CMO and AI-driven growth strategist with 15+ years building marketing systems across B2B, FMCG, D2C, and OOH in India.</p></div></div><div class="share-bottom"><h3>Share this insight</h3><a href="#" class="linkedin" onclick="window.open(\'https://www.linkedin.com/sharing/share-offsite/?url=\'+encodeURIComponent(location.href),\'_blank\')">in Share</a><a href="#" class="twitter" onclick="window.open(\'https://twitter.com/intent/tweet?url=\'+encodeURIComponent(location.href)+\'&text=\'+encodeURIComponent(document.title),\'_blank\')">Tweet</a><a href="#" class="copy" onclick="navigator.clipboard.writeText(location.href);alert(\'Link copied!\')">Copy Link</a></div></div>\n    <footer class="footer"><p>© 2024 Subir Goswami. All rights reserved.</p></footer>\n    <script src="../main.js"></script>\n    <script>window.addEventListener(\'scroll\',()=>{const s=document.body.scrollTop||document.documentElement.scrollTop;const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;document.getElementById(\'readingProgress\').style.width=(s/h*100)+\'%\'});</script>\n</body>\n</html>';
+            
+            const blob = new Blob([fullHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = slug + '.html';
+            a.click();
+            
+            showToast('✅ HTML file downloaded! Upload to /insights/ folder');
+        }
+        
+        function saveJSON() {
+            const title = document.getElementById('title').value;
+            if (!title) { alert('Please enter a title'); return; }
+            
+            const slug = document.getElementById('slug').value || title.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').trim();
+            const excerpt = document.getElementById('excerpt').value;
+            const category = document.getElementById('category').value;
+            const content = document.getElementById('content').value;
+            const date = new Date().toISOString().split('T')[0];
+            const wordCount = content.split(/\s+/).filter(w => w).length;
+            
+            const post = {
+                id: Date.now().toString(),
+                title, slug,
+                permalink: 'https://subirgoswami.com/insights/' + slug,
+                status: 'published',
+                featured: false,
+                date, dateModified: date,
+                excerpt, excerptFacebook: excerpt, excerptTwitter: excerpt,
+                focusKeyword: tags[0] || '',
+                secondaryKeywords: tags.slice(1),
+                seo: { metaTitle: title + ' | Subir Goswami', metaDescription: excerpt, canonicalUrl: 'https://subirgoswami.com/insights/' + slug },
+                openGraph: { title, description: excerpt, type: 'article', locale: 'en_IN' },
+                twitter: { card: 'summary_large_image', title, description: excerpt },
+                geo: { region: 'IN', placename: 'India' },
+                content: { readTime: Math.ceil(wordCount / 200) + ' min read', wordCount, content },
+                category, categorySlug: category.toLowerCase().replace(/\s+/g, '-'),
+                tags, tagsSlug: tags.map(t => t.toLowerCase().replace(/\s+/g, '-')),
+                author: { name: 'Subir Goswami', slug: 'subir-goswami', bio: 'CMO and AI-driven growth strategist', image: '../images/profile.webp', credentials: ['CMO', 'Growth Strategist'], linkedin: 'https://www.linkedin.com/in/subirgoswami' },
+                schema: { type: 'Article', schemaData: { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: excerpt, datePublished: date, author: { '@type': 'Person', name: 'Subir Goswami' }, publisher: { '@type': 'Person', name: 'Subir Goswami' } } }
+            };
+            
+            const blob = new Blob([JSON.stringify(post, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = slug + '.json';
+            a.click();
+            
+            showToast('📄 JSON data downloaded! Copy to posts.json');
+        }
+        
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 4000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Post Editor | Subir Goswami</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --accent: #FF4D00;
+            --accent-soft: #FFF4F0;
+            --dark: #1A1A1A;
+            --gray: #6B6B6B;
+            --gray-light: #E5E5E5;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(0,0,0,0.06);
+            --serif: 'Cormorant Garamond', Georgia, serif;
+            --sans: 'Inter', -apple-system, sans-serif;
+        }
+        body { font-family: var(--sans); background: #f5f5f5; color: var(--dark); line-height: 1.6; }
+        
+        /* Header */
+        .editor-header {
+            background: white;
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .editor-header h1 { font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem; }
+        .editor-header h1 span { color: var(--accent); }
+        .editor-actions { display: flex; gap: 0.5rem; }
+        
+        /* Main Layout */
+        .editor-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            height: calc(100vh - 70px);
+        }
+        @media (max-width: 1024px) { .editor-layout { grid-template-columns: 1fr; } }
+        
+        /* Editor Panel */
+        .editor-panel {
+            background: white;
+            border-right: 1px solid var(--gray-light);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .editor-toolbar {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            gap: 0.25rem;
+            flex-wrap: wrap;
+            background: #fafafa;
+        }
+        .toolbar-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--gray-light);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+        .toolbar-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+        .toolbar-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+        .toolbar-divider { width: 1px; height: 40px; background: var(--gray-light); margin: 0 0.5rem; }
+        
+        .editor-content {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+        
+        /* Form Fields */
+        .field { margin-bottom: 1.5rem; }
+        .field label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+        }
+        .field input, .field select, .field textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.9375rem;
+            transition: border-color 0.2s;
+        }
+        .field input:focus, .field textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .field textarea { min-height: 150px; resize: vertical; font-family: var(--sans); }
+        .field small { display: block; margin-top: 0.25rem; color: var(--gray); font-size: 0.75rem; }
+        
+        /* Content Editor */
+        .content-editor {
+            min-height: 400px;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            font-family: var(--serif);
+            font-size: 1.125rem;
+            line-height: 1.8;
+            outline: none;
+        }
+        .content-editor:empty::before {
+            content: 'Start writing your post content here...';
+            color: var(--gray);
+        }
+        .content-editor:focus { border-color: var(--accent); }
+        .content-editor h2 { font-family: var(--sans); font-size: 1.5rem; margin: 1.5rem 0 1rem; color: var(--dark); }
+        .content-editor strong { font-weight: 600; }
+        .content-editor em { font-style: italic; }
+        
+        /* FAQ Builder */
+        .faq-item {
+            background: #fafafa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+        }
+        .faq-item input { margin-bottom: 0.5rem; }
+        .faq-actions { display: flex; justify-content: flex-end; }
+        .faq-actions button { background: none; border: none; color: var(--accent); cursor: pointer; font-size: 0.875rem; }
+        
+        /* Tags */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            min-height: 48px;
+        }
+        .tag-chip {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.75rem;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border-radius: 100px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+        }
+        .tag-chip button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--accent);
+            font-size: 1rem;
+            line-height: 1;
+        }
+        .tags-container input {
+            border: none;
+            outline: none;
+            flex: 1;
+            min-width: 100px;
+            font-size: 0.875rem;
+        }
+        
+        /* Preview Panel */
+        .preview-panel {
+            background: #fafafa;
+            overflow-y: auto;
+        }
+        .preview-header {
+            padding: 1rem 1.5rem;
+            background: white;
+            border-bottom: 1px solid var(--gray-light);
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .preview-toggle {
+            display: flex;
+            background: #eee;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .preview-toggle button {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 0.8125rem;
+        }
+        .preview-toggle button.active {
+            background: var(--accent);
+            color: white;
+        }
+        .preview-content {
+            padding: 2rem;
+        }
+        
+        /* Preview Styles */
+        .preview-post { max-width: 600px; margin: 0 auto; }
+        .preview-hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1.5rem;
+            background: linear-gradient(180deg, #FFF 0%, #fafafa 100%);
+            text-align: center;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+        }
+        .preview-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.5rem;
+            background: var(--dark);
+            color: white;
+            border-radius: 100px;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+        .preview-title {
+            font-family: var(--serif);
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .preview-excerpt {
+            font-size: 1.125rem;
+            color: var(--gray);
+            max-width: 500px;
+            margin: 0 auto 1.5rem;
+        }
+        .preview-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .preview-author {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .preview-author img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .preview-author-info h4 { font-size: 0.875rem; }
+        .preview-author-info span { font-size: 0.75rem; color: var(--gray); }
+        .preview-stats {
+            padding-left: 1.5rem;
+            border-left: 1px solid var(--gray-light);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+        .preview-stats div:first-child { font-weight: 600; font-size: 0.875rem; }
+        
+        .preview-article {
+            font-family: var(--serif);
+            font-size: 1.125rem;
+            line-height: 1.85;
+            color: var(--dark);
+        }
+        .preview-article h2 {
+            font-family: var(--sans);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+            padding-left: 1rem;
+            border-left: 3px solid var(--accent);
+        }
+        .preview-article p { margin-bottom: 1.25rem; }
+        .preview-article p:first-of-type::first-letter {
+            float: left;
+            font-size: 3.5rem;
+            line-height: 0.8;
+            padding-right: 0.75rem;
+            padding-top: 0.25rem;
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .preview-article strong { font-weight: 600; }
+        .preview-article ul, .preview-article ol {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+        .preview-article li { margin-bottom: 0.5rem; }
+        .preview-article ul li::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            margin-right: 0.75rem;
+            margin-left: -1rem;
+        }
+        
+        /* FAQ Preview */
+        .preview-faq {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-light);
+        }
+        .preview-faq h3 {
+            font-family: var(--sans);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .preview-faq h3::before {
+            content: '?';
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+        .preview-faq-item {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem;
+            box-shadow: var(--shadow);
+        }
+        .preview-faq-item h4 { font-size: 0.9375rem; margin-bottom: 0.5rem; }
+        .preview-faq-item p { font-size: 0.875rem; color: var(--gray); }
+        
+        /* Author Card Preview */
+        .preview-author-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+        .preview-author-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .preview-author-card h4 { font-size: 1rem; margin-bottom: 0.25rem; }
+        .preview-author-card .role { color: var(--accent); font-size: 0.8125rem; font-weight: 500; margin-bottom: 0.5rem; }
+        .preview-author-card p { font-size: 0.875rem; color: var(--gray); }
+        
+        /* Tags Preview */
+        .preview-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-light);
+        }
+        .preview-tags a {
+            padding: 0.375rem 1rem;
+            background: #fafafa;
+            border-radius: 100px;
+            font-size: 0.8125rem;
+            color: var(--gray);
+            text-decoration: none;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 0.625rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-primary:hover { background: #e64500; }
+        .btn-outline { background: white; border: 1px solid var(--gray-light); color: var(--dark); }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-sm { padding: 0.375rem 0.75rem; font-size: 0.8125rem; }
+        
+        /* Mobile Editor View */
+        @media (max-width: 1024px) {
+            .preview-panel { display: none; }
+            .mobile-preview-btn {
+                display: block;
+                position: fixed;
+                bottom: 1.5rem;
+                right: 1.5rem;
+                width: 56px;
+                height: 56px;
+                background: var(--accent);
+                color: white;
+                border-radius: 50%;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.5rem;
+                z-index: 99;
+            }
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 1rem 2rem;
+            background: var(--dark);
+            color: white;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .toast.show { opacity: 1; }
+    </style>
+</head>
+<body>
+    <header class="editor-header">
+        <h1>✨ <span>Visual Post Editor</span> | Subir Goswami</h1>
+        <div class="editor-actions">
+            <button class="btn btn-outline" onclick="saveDraft()">Save Draft</button>
+            <button class="btn btn-primary" onclick="generateHTML()">Generate HTML</button>
+        </div>
+    </header>
+
+    <div class="editor-layout">
+        <!-- Editor Panel -->
+        <div class="editor-panel">
+            <div class="editor-toolbar">
+                <button class="toolbar-btn" onclick="format('bold')" title="Bold"><strong>B</strong></button>
+                <button class="toolbar-btn" onclick="format('italic')" title="Italic"><em>I</em></button>
+                <button class="toolbar-btn" onclick="format('insertUnorderedList')" title="Bullet List">•</button>
+                <button class="toolbar-btn" onclick="format('insertOrderedList')" title="Numbered List">1.</button>
+                <div class="toolbar-divider"></div>
+                <button class="toolbar-btn" onclick="insertHeading()" title="Heading">H</button>
+                <button class="toolbar-btn" onclick="insertSubheading()" title="Subheading">h</button>
+                <div class="toolbar-divider"></div>
+                <button class="toolbar-btn" onclick="insertBlockquote()" title="Quote">"</button>
+                <button class="toolbar-btn" onclick="insertDivider()" title="Divider">—</button>
+            </div>
+            
+            <div class="editor-content">
+                <!-- Basic Info -->
+                <div class="field">
+                    <label>Post Title *</label>
+                    <input type="text" id="postTitle" placeholder="Enter a compelling title..." oninput="updatePreview()">
+                </div>
+                
+                <div class="field">
+                    <label>URL Slug</label>
+                    <input type="text" id="postSlug" placeholder="auto-generated-from-title" oninput="updatePreview()">
+                    <small>Leave empty to auto-generate from title</small>
+                </div>
+                
+                <div class="field">
+                    <label>Excerpt / Summary *</label>
+                    <textarea id="postExcerpt" placeholder="Brief summary for search results and social sharing..." oninput="updatePreview()"></textarea>
+                    <small id="excerptCount">0/160 characters</small>
+                </div>
+                
+                <div class="field">
+                    <label>Category</label>
+                    <select id="postCategory" onchange="updatePreview()">
+                        <option value="AI Marketing">🤖 AI Marketing</option>
+                        <option value="Revenue Systems">📊 Revenue Systems</option>
+                        <option value="B2B Strategy">🏢 B2B Strategy</option>
+                        <option value="Brand Strategy">🎯 Brand Strategy</option>
+                        <option value="Marketing Leadership">👔 Marketing Leadership</option>
+                        <option value="Traditional Marketing">📺 Traditional Marketing</option>
+                    </select>
+                </div>
+                
+                <div class="field">
+                    <label>Featured Image (optional)</label>
+                    <input type="text" id="postImage" placeholder="Image URL or leave empty for gradient">
+                </div>
+                
+                <div class="field">
+                    <label>Content *</label>
+                    <div class="content-editor" id="contentEditor" contenteditable="true" oninput="updatePreview()"></div>
+                    <small>Tip: Use the toolbar above to format your content</small>
+                </div>
+                
+                <div class="field">
+                    <label>Tags</label>
+                    <div class="tags-container" id="tagsContainer">
+                        <input type="text" placeholder="Type and press Enter" onkeydown="addTag(event)">
+                    </div>
+                </div>
+                
+                <div class="field">
+                    <label>FAQ Section (for rich snippets)</label>
+                    <div id="faqList"></div>
+                    <button class="btn btn-sm btn-outline" onclick="addFAQ()" style="margin-top: 0.5rem;">+ Add FAQ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Panel -->
+        <div class="preview-panel">
+            <div class="preview-header">
+                <span>📱 Live Preview</span>
+            </div>
+            <div class="preview-content" id="previewContent">
+                <div class="preview-post">
+                    <div class="preview-hero" id="previewHero">
+                        <div>
+                            <div class="preview-category" id="previewCategory">Category</div>
+                            <h1 class="preview-title" id="previewTitle">Your Post Title</h1>
+                            <p class="preview-excerpt" id="previewExcerpt">Your post excerpt will appear here...</p>
+                            <div class="preview-meta">
+                                <div class="preview-author">
+                                    <img src="../images/profile.webp" alt="Author">
+                                    <div class="preview-author-info">
+                                        <h4>Subir Goswami</h4>
+                                        <span>CMO • Growth Strategist</span>
+                                    </div>
+                                </div>
+                                <div class="preview-stats">
+                                    <div id="previewDate"></div>
+                                    <div>Published</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="preview-article" id="previewArticle">
+                        <p>Start writing your content in the editor to see it rendered here with the beautiful design...</p>
+                    </div>
+                    
+                    <div class="preview-tags" id="previewTags"></div>
+                    
+                    <div class="preview-faq" id="previewFAQ" style="display: none;">
+                        <h3>Frequently Asked Questions</h3>
+                        <div id="previewFAQList"></div>
+                    </div>
+                    
+                    <div class="preview-author-card">
+                        <img src="../images/profile.webp" alt="Subir Goswami">
+                        <div>
+                            <h4>Subir Goswami</h4>
+                            <p class="role">CMO • Growth Strategist</p>
+                            <p>CMO and AI-driven growth strategist with 15+ years building marketing systems across B2B, FMCG, D2C, and OOH in India.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let tags = [];
+        let faqs = [];
+
+        function format(cmd) {
+            document.execCommand(cmd, false, null);
+            document.getElementById('contentEditor').focus();
+            updatePreview();
+        }
+
+        function insertHeading() {
+            const text = prompt('Enter heading text:');
+            if (text) {
+                document.execCommand('formatBlock', false, '<h2>');
+                updatePreview();
+            }
+        }
+
+        function insertSubheading() {
+            const text = prompt('Enter subheading text:');
+            if (text) {
+                document.execCommand('formatBlock', false, '<h3>');
+                updatePreview();
+            }
+        }
+
+        function insertBlockquote() {
+            document.execCommand('formatBlock', false, '<blockquote>');
+            updatePreview();
+        }
+
+        function insertDivider() {
+            const editor = document.getElementById('contentEditor');
+            editor.innerHTML += '<hr style="border: none; border-top: 2px solid var(--accent); margin: 2rem 0; opacity: 0.3;">';
+            updatePreview();
+        }
+
+        function addTag(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const input = e.target;
+                const tag = input.value.trim();
+                if (tag && !tags.includes(tag)) {
+                    tags.push(tag);
+                    renderTags();
+                }
+                input.value = '';
+            }
+        }
+
+        function removeTag(tag) {
+            tags = tags.filter(t => t !== tag);
+            renderTags();
+            updatePreview();
+        }
+
+        function renderTags() {
+            const container = document.getElementById('tagsContainer');
+            container.innerHTML = tags.map(tag => 
+                `<span class="tag-chip">${tag}<button onclick="removeTag('${tag}')">×</button></span>`
+            ).join('') + '<input type="text" placeholder="Type and press Enter" onkeydown="addTag(event)">';
+        }
+
+        function addFAQ() {
+            faqs.push({ question: '', answer: '' });
+            renderFAQs();
+        }
+
+        function removeFAQ(index) {
+            faqs.splice(index, 1);
+            renderFAQs();
+            updatePreview();
+        }
+
+        function renderFAQs() {
+            document.getElementById('faqList').innerHTML = faqs.map((faq, i) => `
+                <div class="faq-item">
+                    <input type="text" placeholder="Question ${i + 1}" value="${faq.question}" onchange="faqs[${i}].question = this.value; updatePreview()">
+                    <input type="text" placeholder="Answer" value="${faq.answer}" onchange="faqs[${i}].answer = this.value; updatePreview()">
+                    <div class="faq-actions">
+                        <button onclick="removeFAQ(${i})">Remove</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updatePreview() {
+            // Title
+            const title = document.getElementById('postTitle').value || 'Your Post Title';
+            document.getElementById('previewTitle').textContent = title;
+            
+            // Slug
+            const slugInput = document.getElementById('postSlug');
+            if (!slugInput.value) {
+                slugInput.value = title.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-');
+            }
+            
+            // Excerpt
+            const excerpt = document.getElementById('postExcerpt').value || 'Your post excerpt will appear here...';
+            document.getElementById('previewExcerpt').textContent = excerpt;
+            document.getElementById('excerptCount').textContent = `${excerpt.length}/160 characters`;
+            
+            // Category
+            const category = document.getElementById('postCategory').value;
+            document.getElementById('previewCategory').textContent = category;
+            
+            // Date
+            const date = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            document.getElementById('previewDate').textContent = date;
+            
+            // Content
+            const editor = document.getElementById('contentEditor');
+            let content = editor.innerHTML;
+            
+            // Convert HTML to preview format
+            content = content.replace(/<h2>/gi, '<h2>');
+            content = content.replace(/<h3>/gi, '<h3>');
+            content = content.replace(/<strong>/gi, '<strong>');
+            content = content.replace(/<em>/gi, '<em>');
+            
+            document.getElementById('previewArticle').innerHTML = content || '<p>Start writing your content...</p>';
+            
+            // Tags
+            const tagsContainer = document.getElementById('previewTags');
+            tagsContainer.innerHTML = tags.map(tag => `<a href="#">${tag}</a>`).join('');
+            
+            // FAQ
+            const faqSection = document.getElementById('previewFAQ');
+            const faqList = document.getElementById('previewFAQList');
+            if (faqs.filter(f => f.question && f.answer).length > 0) {
+                faqSection.style.display = 'block';
+                faqList.innerHTML = faqs.filter(f => f.question && f.answer).map(faq => `
+                    <div class="preview-faq-item">
+                        <h4>${faq.question}</h4>
+                        <p>${faq.answer}</p>
+                    </div>
+                `).join('');
+            } else {
+                faqSection.style.display = 'none';
+            }
+        }
+
+        function saveDraft() {
+            const data = {
+                title: document.getElementById('postTitle').value,
+                slug: document.getElementById('postSlug').value,
+                excerpt: document.getElementById('postExcerpt').value,
+                category: document.getElementById('postCategory').value,
+                image: document.getElementById('postImage').value,
+                content: document.getElementById('contentEditor').innerHTML,
+                tags: tags,
+                faqs: faqs
+            };
+            localStorage.setItem('postDraft', JSON.stringify(data));
+            showToast('Draft saved!');
+        }
+
+        function loadDraft() {
+            const saved = localStorage.getItem('postDraft');
+            if (saved) {
+                const data = JSON.parse(saved);
+                document.getElementById('postTitle').value = data.title || '';
+                document.getElementById('postSlug').value = data.slug || '';
+                document.getElementById('postExcerpt').value = data.excerpt || '';
+                document.getElementById('postCategory').value = data.category || 'AI Marketing';
+                document.getElementById('postImage').value = data.image || '';
+                document.getElementById('contentEditor').innerHTML = data.content || '';
+                tags = data.tags || [];
+                faqs = data.faqs || [];
+                renderTags();
+                renderFAQs();
+                updatePreview();
+            }
+        }
+
+        function generateHTML() {
+            const title = document.getElementById('postTitle').value;
+            if (!title) {
+                alert('Please enter a post title');
+                return;
+            }
+            
+            const slug = document.getElementById('postSlug').value;
+            const excerpt = document.getElementById('postExcerpt').value;
+            const category = document.getElementById('postCategory').value;
+            const content = document.getElementById('contentEditor').innerHTML;
+            const date = new Date().toISOString().split('T')[0];
+            
+            // Get plain text content for markdown
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = content;
+            const plainContent = tempDiv.textContent || tempDiv.innerText;
+            
+            // Create post object
+            const post = {
+                id: Date.now().toString(),
+                title,
+                slug,
+                permalink: `https://subirgoswami.com/insights/${slug}`,
+                status: 'published',
+                featured: false,
+                date,
+                dateModified: date,
+                excerpt,
+                excerptFacebook: excerpt,
+                excerptTwitter: excerpt,
+                focusKeyword: tags[0] || '',
+                secondaryKeywords: tags.slice(1),
+                seo: {
+                    metaTitle: `${title} | Subir Goswami`,
+                    metaDescription: excerpt,
+                    canonicalUrl: `https://subirgoswami.com/insights/${slug}`
+                },
+                openGraph: {
+                    title,
+                    description: excerpt,
+                    type: 'article',
+                    locale: 'en_IN'
+                },
+                twitter: {
+                    card: 'summary_large_image',
+                    title,
+                    description: excerpt
+                },
+                geo: { region: 'IN', placename: 'India' },
+                content: {
+                    readTime: `${Math.ceil(plainContent.split(/\s+/).length / 200)} min read`,
+                    wordCount: plainContent.split(/\s+/).length,
+                    content: plainContent
+                },
+                faq: faqs.filter(f => f.question && f.answer),
+                category,
+                categorySlug: category.toLowerCase().replace(/\s+/g, '-'),
+                tags,
+                tagsSlug: tags.map(t => t.toLowerCase().replace(/\s+/g, '-')),
+                author: {
+                    name: 'Subir Goswami',
+                    slug: 'subir-goswami',
+                    bio: 'CMO and AI-driven growth strategist with 15+ years building marketing systems.',
+                    image: '../images/profile.webp',
+                    credentials: ['CMO', 'Growth Strategist'],
+                    linkedin: 'https://www.linkedin.com/in/subirgoswami'
+                },
+                schema: {
+                    type: 'Article',
+                    schemaData: {
+                        "@context": "https://schema.org",
+                        "@type": "Article",
+                        headline: title,
+                        description: excerpt,
+                        datePublished: date,
+                        author: {
+                            "@type": "Person",
+                            name: "Subir Goswami",
+                            url: "https://subirgoswami.com/about.html"
+                        },
+                        publisher: {
+                            "@type": "Person",
+                            name: "Subir Goswami"
+                        }
+                    }
+                }
+            };
+            
+            // Download as JSON for adding to posts.json
+            const blob = new Blob([JSON.stringify(post, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${slug}.json`;
+            a.click();
+            
+            showToast('Post data downloaded! Copy to posts.json');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Load draft on startup
+        loadDraft();
+        
+        // Initial preview update
+        updatePreview();
+    </script>
+</body>
+</html>
